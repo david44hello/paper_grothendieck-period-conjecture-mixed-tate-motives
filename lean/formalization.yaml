@@ -1,0 +1,177 @@
+version: v0.4
+project:
+  name: Number-field S-unit saturation, Dirichlet S-unit finite generation, and global p-adic Kummer power separation
+  description: >-
+    Lean proves
+    SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation,
+    formalizing the unconditional arithmetic and pro-p algebraic core of Section
+    4.2 (Lemma 4.2, plus the finitely generated abelian group pro-p separation
+    step reused in Lemma 4.3) in Grothendieck's (1966) Period Conjecture Holds
+    for Mixed Tate Motives over Every Number Field. The compared statement uses
+    only Mathlib definitions and zero custom interface structures; the proof
+    uses two private helper definitions and no custom axioms. It proves three
+    coupled results over arbitrary primes p (generalizing p = 2):
+    (1) for any Dedekind domain R with fraction field K and any finite set
+    Sigma_0 of height-one primes, the Sigma_0-unit subgroup
+    U_{Sigma_0} = (Sigma_0 : Set _).unit K is saturated in K^x
+    (x^k in U_{Sigma_0} -> x in U_{Sigma_0} for k >= 1), so
+    U_{Sigma_0} cap (K^x)^m = U_{Sigma_0}^m for every m >= 1, and for every
+    number field K and finite Sigma_0, U_{Sigma_0} is finitely generated as an
+    abelian group (Module.Finite Z (Additive ((Sigma_0 : Set _).unit K)));
+    (2) for every number field K, every prime p, and every multiplicatively
+    independent tuple c : Fin m -> K^x (with no finite prime support Sigma_0
+    supplied in advance), any integral p-adic tuple b' : Fin m -> Z_[p] whose
+    level-by-level truncated products prod_i c_i^(toZModPow a (b' i)).val lie in
+    (K^x)^(p^a) for every a >= 1 satisfies b' = 0, and more generally any
+    b : Fin m -> Q_[p] given with a clearing power p^N and integral tuple b'
+    satisfying (b' i : Q_[p]) = p^N * b i and that level-by-level power
+    condition satisfies b = 0; and (3) for every finitely generated abelian group
+    M, every prime p, every Z-linearly independent c : Fin m -> M, and every
+    b' : Fin m -> Z_[p], if sum_i (toZModPow a (b' i)).val * c_i lies in p^a M
+    for every a >= 1, then b' = 0. Continuous Galois cohomology H^1(F_0, Q_2(n)),
+    Hilbert's Theorem 90 Kummer isomorphism, motivic cohomology and the 2-adic
+    etale realization map, Beilinson-Lichtenbaum / Quillen injectivity in
+    weights n >= 2, 2-adic Galois density (Proposition 4.4), Sections 1-3 and 5
+    (Theorems 1.1-1.2, Corollary 1.3), Appendix A, and 36 separate supporting
+    library declarations remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11R27, 11J81, 14F42]
+sources:
+- title: Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25141985
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25141985
+  relationship: formalizes
+  note: >-
+    Public v1.04 TeX
+    (paper/grothendieck_period_conjecture_mixed_tate_motives_v1.04.tex, 1,365
+    lines; also posted at https://hexagonmath.org/2612.01575), Section 4.2
+    Lemma 4.2 (lines 1058-1077) and the reused finitely generated abelian group
+    pro-p separation step in Lemma 4.3 (line 1108). Covers Dedekind S-unit
+    saturation, Dirichlet S-unit finite generation over arbitrary number fields,
+    global p-adic Kummer power separation in K^x without a supplied support, and
+    finitely generated abelian group pro-p separation.
+- title: On the de Rham cohomology of algebraic varieties
+  authors: [Alexander Grothendieck]
+  id: 10.1007/BF02684807
+  type: paper
+  location: https://doi.org/10.1007/BF02684807
+  relationship: background
+  note: Origin of Grothendieck's period conjecture.
+- title: Groupes fondamentaux motiviques de Tate mixte
+  authors: [P. Deligne, A. Goncharov]
+  id: 10.1016/j.ansens.2004.11.001
+  type: paper
+  location: https://doi.org/10.1016/j.ansens.2004.11.001
+  relationship: background
+  note: Background on mixed Tate motives over number fields and motivic fundamental groups.
+- title: Mixed Tate motives over Z
+  authors: [Francis Brown]
+  id: 10.4007/annals.2012.175.2.10
+  type: paper
+  location: https://doi.org/10.4007/annals.2012.175.2.10
+  relationship: background
+  note: Background on unramified mixed Tate motives over Z and motivic multiple zeta values.
+- title: Étale motives
+  authors: [Denis-Charles Cisinski, Frédéric Déglise]
+  id: 10.1112/S0010437X15007459
+  type: paper
+  location: https://doi.org/10.1112/S0010437X15007459
+  relationship: background
+  note: Background on etale realization and integral motivic cohomology.
+related_formalizations:
+- id: lean/MTMPeriods106A/Proofs/KummerProTwo.lean
+  relationship: extends
+  note: >-
+    Unifies and strengthens lemma_4_2_s_unit_saturated,
+    lemma_4_2_s_unit_finite_generation, and lemma_4_2_fg_abgroup_padic_injective
+    by generalizing from p = 2 to arbitrary primes p and proving the global
+    number-field Kummer power separation directly in K^x without requiring a
+    pre-supplied prime support Sigma_0, using Mathlib's Set.unit directly with
+    zero custom definitions in RegistryChallenge.lean.
+status:
+  completeness: partial
+  scope: >-
+    SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation
+    alone is compared. The compared statement uses only Mathlib definitions and
+    zero custom interface structures; the proof uses two private helper
+    definitions and no custom axioms. RegistrySolution imports only Mathlib.
+    RegistryChallenge contains one intentional comparison placeholder. The
+    solution and supporting library have no open proofs or custom axioms. The 36
+    unconditional pure-Mathlib declarations of MTMPeriods106A are separate and
+    outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      MTMPeriods106A library and authored, proved, and packaged the standalone
+      SUnitKummer theorem. Separate Google Gemini and OpenAI Codex sessions
+      independently reviewed the statement, scope, and package and verified the
+      proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem formalizes the unconditional arithmetic and pro-p
+    algebraic core of Lemma 4.2 (public v1.04 TeX lines 1058-1077) and the
+    reused finitely generated abelian group pro-p separation step in Lemma 4.3
+    (line 1108) for arbitrary primes p: Dedekind S-unit saturation, Dirichlet
+    S-unit finite generation over every number field, global p-adic Kummer power
+    separation directly in K^x without a pre-supplied support Sigma_0 (taking a
+    clearing power p^N and integral tuple b' as inputs in the rational Q_[p]
+    clause and requiring level-by-level p^a-th powers in K^x), and general
+    finitely generated abelian group pro-p separation. Continuous Galois
+    cohomology H^1(F_0, Q_2(n)), Hilbert's Theorem 90 Kummer isomorphism
+    F_0^x / (F_0^x)^(2^a) ~= H^1(F_0, mu_{2^a}), motivic cohomology and the
+    2-adic etale realization map, Beilinson-Lichtenbaum / Quillen injectivity in
+    weights n >= 2, 2-adic Galois density (Proposition 4.4), Tannakian
+    generation and smooth-affine realizations (Sections 2-3), Grothendieck's
+    period conjecture (Sections 1 and 5, Theorems 1.1-1.2, Corollary 1.3),
+    Appendix A, and the 36 supporting MTMPeriods106A declarations remain outside
+    the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation
+    across edge cases (arbitrary prime p generalizing p = 2, finite valuation
+    support construction in Dedekind domains, root-of-unity torsion in U_{Sigma_0},
+    level-by-level p^a-th powers in K^x, and clearing power p^N + integral tuple
+    inputs in the Q_[p] clause) against public v1.04 TeX lines 1058-1077 and
+    1108.
+alignment:
+  namespace: SUnitKummer
+  statements:
+  - source: >-
+      (1) For every Dedekind domain R with fraction field K and finite set
+      Sigma_0 of height-one primes, (Sigma_0 : Set _).unit K is saturated in K^x
+      (x^k in U_{Sigma_0} -> x in U_{Sigma_0} for k >= 1) and satisfies
+      U_{Sigma_0} cap (K^x)^m = U_{Sigma_0}^m for every m >= 1; for every number
+      field K and finite Sigma_0 of height-one primes of O_K,
+      Module.Finite Z (Additive ((Sigma_0 : Set _).unit K)) (Lemma 4.2, TeX
+      lines 1058-1077).
+      (2) For every number field K, every prime p, and every multiplicatively
+      independent tuple c : Fin m -> K^x (with no Sigma_0 supplied in advance):
+      if b' : Fin m -> Z_[p] satisfies that for every a >= 1 the truncated
+      product prod_i c_i^(PadicInt.toZModPow a (b' i)).val is a p^a-th power in
+      K^x, then b' = 0; and if b : Fin m -> Q_[p] is given with N : N and
+      b' : Fin m -> Z_[p] such that (b' i : Q_[p]) = p^N * b i and those
+      level-by-level products are p^a-th powers in K^x for every a >= 1, then
+      b = 0 (Lemma 4.2, TeX lines 1058-1077).
+      (3) For every finitely generated abelian group M, every prime p, every
+      Z-linearly independent c : Fin m -> M, and every b' : Fin m -> Z_[p], if
+      sum_i ((PadicInt.toZModPow a (b' i)).val : Z) * c_i lies in p^a M for
+      every a >= 1, then b' = 0 (Lemmas 4.2 and 4.3, TeX lines 1076 and 1108).
+    lean: SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation
+    module: RegistryChallenge
+    status: proved

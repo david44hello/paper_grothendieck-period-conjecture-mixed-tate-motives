@@ -1,0 +1,118 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import MTMPeriods106A
+public import RegistrySolution
+
+@[expose] public section
+
+#check @SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation
+#print axioms SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation
+
+#check @MTMPeriods106A.lemma_2_1_step3_window_sliding
+#print axioms MTMPeriods106A.lemma_2_1_step3_window_sliding
+
+#check @MTMPeriods106A.theorem_1_2_part1_affine_normalize
+#print axioms MTMPeriods106A.theorem_1_2_part1_affine_normalize
+
+#check @MTMPeriods106A.theorem_1_2_part1_kummer_puncture
+#print axioms MTMPeriods106A.theorem_1_2_part1_kummer_puncture
+
+#check @MTMPeriods106A.theorem_1_2_part1_kernel_inclusion
+#print axioms MTMPeriods106A.theorem_1_2_part1_kernel_inclusion
+
+#check @MTMPeriods106A.theorem_1_2_part1_finite_puncture_union
+#print axioms MTMPeriods106A.theorem_1_2_part1_finite_puncture_union
+
+#check @MTMPeriods106A.theorem_1_2_part2_two_three_indep
+#print axioms MTMPeriods106A.theorem_1_2_part2_two_three_indep
+
+#check @MTMPeriods106A.theorem_1_2_part2_two_three_tensor_rat
+#print axioms MTMPeriods106A.theorem_1_2_part2_two_three_tensor_rat
+
+#check @MTMPeriods106A.theorem_1_2_part2_free_lie_ad_iter
+#print axioms MTMPeriods106A.theorem_1_2_part2_free_lie_ad_iter
+
+#check @MTMPeriods106A.theorem_1_2_part2_span_annihilation
+#print axioms MTMPeriods106A.theorem_1_2_part2_span_annihilation
+
+#check @MTMPeriods106A.theorem_1_2_part2_leibniz_closure
+#print axioms MTMPeriods106A.theorem_1_2_part2_leibniz_closure
+
+#check @MTMPeriods106A.theorem_1_2_part2_leibniz_tensor_dual_subquot
+#print axioms MTMPeriods106A.theorem_1_2_part2_leibniz_tensor_dual_subquot
+
+#check @MTMPeriods106A.proposition_3_1_part1_snc
+#print axioms MTMPeriods106A.proposition_3_1_part1_snc
+
+#check @MTMPeriods106A.lemma_3_2_jacobian_full_rank
+#print axioms MTMPeriods106A.lemma_3_2_jacobian_full_rank
+
+#check @MTMPeriods106A.lemma_3_2_retractions_and_open_locus
+#print axioms MTMPeriods106A.lemma_3_2_retractions_and_open_locus
+
+#check @MTMPeriods106A.lemma_3_2_commuting_idempotent_projector
+#print axioms MTMPeriods106A.lemma_3_2_commuting_idempotent_projector
+
+#check @MTMPeriods106A.lemma_3_2_idempotent_nilpotent_zero
+#print axioms MTMPeriods106A.lemma_3_2_idempotent_nilpotent_zero
+
+#check @MTMPeriods106A.lemma_3_2_contraction_identities
+#print axioms MTMPeriods106A.lemma_3_2_contraction_identities
+
+#check @MTMPeriods106A.remark_2_2_saturated_lattice_split
+#print axioms MTMPeriods106A.remark_2_2_saturated_lattice_split
+
+#check @MTMPeriods106A.lemma_4_1_part3_transfer_injective
+#print axioms MTMPeriods106A.lemma_4_1_part3_transfer_injective
+
+#check @MTMPeriods106A.lemma_4_2_s_unit_saturated
+#print axioms MTMPeriods106A.lemma_4_2_s_unit_saturated
+
+#check @MTMPeriods106A.lemma_4_2_s_unit_finite_generation
+#print axioms MTMPeriods106A.lemma_4_2_s_unit_finite_generation
+
+#check @MTMPeriods106A.lemma_4_2_fg_abgroup_padic_injective
+#print axioms MTMPeriods106A.lemma_4_2_fg_abgroup_padic_injective
+
+#check @MTMPeriods106A.lemma_4_3_torsion_rat_zero
+#print axioms MTMPeriods106A.lemma_4_3_torsion_rat_zero
+
+#check @MTMPeriods106A.lemma_4_3_edge_survival
+#print axioms MTMPeriods106A.lemma_4_3_edge_survival
+
+#check @MTMPeriods106A.proposition_4_4_nilpotent_frattini
+#print axioms MTMPeriods106A.proposition_4_4_nilpotent_frattini
+
+#check @MTMPeriods106A.proposition_4_4_weight_functional
+#print axioms MTMPeriods106A.proposition_4_4_weight_functional
+
+#check @MTMPeriods106A.theorem_1_1_subgroup_orbit_clear
+#print axioms MTMPeriods106A.theorem_1_1_subgroup_orbit_clear
+
+#check @MTMPeriods106A.theorem_1_1_filtered_colimit_injective
+#print axioms MTMPeriods106A.theorem_1_1_filtered_colimit_injective
+
+#check @MTMPeriods106A.corollary_1_3_weight_subspace_eq_top
+#print axioms MTMPeriods106A.corollary_1_3_weight_subspace_eq_top
+
+#check @MTMPeriods106A.corollary_1_3_algIndep_over_pi
+#print axioms MTMPeriods106A.corollary_1_3_algIndep_over_pi
+
+#check @MTMPeriods106A.appendix_a_sign_congruence
+#print axioms MTMPeriods106A.appendix_a_sign_congruence
+
+#check @MTMPeriods106A.appendix_a_dhor_sq_zero
+#print axioms MTMPeriods106A.appendix_a_dhor_sq_zero
+
+#check @MTMPeriods106A.appendix_a_kh_subcomplex
+#print axioms MTMPeriods106A.appendix_a_kh_subcomplex
+
+#check @MTMPeriods106A.appendix_a_contracting_homotopy
+#print axioms MTMPeriods106A.appendix_a_contracting_homotopy
+
+#check @MTMPeriods106A.appendix_a_kh_shift_equiv
+#print axioms MTMPeriods106A.appendix_a_kh_shift_equiv
+
+#check @MTMPeriods106A.appendix_a_homology_equivalence
+#print axioms MTMPeriods106A.appendix_a_homology_equivalence

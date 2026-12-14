@@ -1,22 +1,15 @@
-# Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field
+# Number-field S-unit saturation, Dirichlet S-unit finite generation, and global p-adic Kummer power separation
 
-**Author:** Dave Goel  
-**Version:** v1.04 (December 12, 2026)
+The compared statement uses only Mathlib definitions and zero custom interface structures; the proof uses two private helper definitions and no custom axioms. Lean proves Dedekind `S`-unit saturation `U_{Σ₀} ∩ (Kˣ)^m = U_{Σ₀}^m` (`m ≥ 1`), unconditional Dirichlet `S`-unit finite generation over every number field `K`, end-to-end global `p`-adic Kummer power separation directly in `Kˣ` for arbitrary primes `p` and multiplicatively independent tuples (without a pre-supplied prime support `Σ₀`), and general finitely generated abelian group pro-`p` separation, formalizing the unconditional arithmetic and pro-`p` algebraic core of [Section 4.2 (Lemma 4.2 and the pro-`p` separation step of Lemma 4.3)](https://doi.org/10.5281/zenodo.25141985) (also posted on [Hexagon](https://hexagonmath.org/2612.01575)).
 
-## Overview
+| Component | Verified result |
+|---|---|
+| Dedekind `S`-unit saturation & Dirichlet finite generation (Lemma 4.2) | For every Dedekind domain `R` with fraction field `K` and finite `Σ₀`, `U_{Σ₀} = (Σ₀ : Set _).unit K` is saturated in `Kˣ` (`x^k ∈ U_{Σ₀} → x ∈ U_{Σ₀}` for `k ≥ 1`) with `U_{Σ₀} ∩ (Kˣ)^m = U_{Σ₀}^m` (`m ≥ 1`); for every number field `K` and finite `Σ₀`, `Module.Finite ℤ (Additive U_{Σ₀})`. |
+| Global `p`-adic Kummer separation in `Kˣ` (Lemma 4.2) | For every number field `K`, every prime `p`, and every multiplicatively independent `c : Fin m → Kˣ` (no `Σ₀` supplied), if `b' : Fin m → ℤ_[p]` satisfies `∀ a ≥ 1, ∃ y : Kˣ, ∏ i, c i ^ (toZModPow a (b' i)).val = y ^ (p^a)`, then `b' = 0`; given any `b : Fin m → ℚ_[p]` with clearing power `p^N` and integral `b'` (`(b' i : ℚ_[p]) = p^N * b i`) obeying those level-by-level powers in `Kˣ`, `b = 0`. |
+| Finitely generated abelian group pro-`p` separation (Lemmas 4.2 & 4.3) | For every finitely generated abelian group `M`, prime `p`, `ℤ`-linearly independent `c : Fin m → M`, and `b' : Fin m → ℤ_[p]`, if `∀ a ≥ 1, ∃ q : M, ∑ i, ((toZModPow a (b' i)).val : ℤ) • c i = ((p : ℤ) ^ a) • q`, then `b' = 0`. |
 
-This repository accompanies the preprint:
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-> **Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field**  
-> Dave Goel
+The sole comparison covers `SUnitKummer.s_unit_saturation_finite_generation_and_pro_p_kummer_separation` (the unconditional arithmetic and pro-`p` core of Lemma 4.2, public `v1.04` TeX lines 1058–1077, and the reused pro-`p` separation step of Lemma 4.3, line 1108). Continuous Galois cohomology `H¹(F₀, ℚ₂(n))`, Hilbert's Theorem 90 Kummer isomorphism `F₀ˣ / (F₀ˣ)^{2^a} ≃ H¹(F₀, μ_{2^a})`, motivic cohomology and the `2`-adic étale realization map, Beilinson–Lichtenbaum / Quillen injectivity in weights `n ≥ 2`, `2`-adic Galois density (Proposition 4.4), Tannakian generation and smooth-affine realizations (Sections 2–3), Grothendieck's period conjecture (Sections 1 and 5, Theorems 1.1–1.2, Corollary 1.3), and Appendix A remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 36 separate unconditional pure-Mathlib declarations across Sections 1–5 and Appendix A.
 
-We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and étale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\mathbb{Z}$, where simple extensions in Tate index $1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\mathbb{Q}(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights.
-
-## Contents
-
-- `paper/grothendieck_period_conjecture_mixed_tate_motives_v1.04.pdf` — the preprint (23 pages, 4 figures).
-- `paper/grothendieck_period_conjecture_mixed_tate_motives_v1.04.tex` — standalone single-file LaTeX source of the PDF above (with all 4 TikZ figures inlined).
-
-## License
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
