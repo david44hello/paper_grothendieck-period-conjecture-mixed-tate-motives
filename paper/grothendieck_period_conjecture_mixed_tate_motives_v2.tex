@@ -83,13 +83,14 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\footnotesize First version: December 12, 2026. This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and \'etale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\ZZ$, where simple extensions in Tate index~$1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\QQ(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights.
+We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and \'etale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\ZZ$, where simple extensions in Tate index~$1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\QQ(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights. Elementary steps of the proofs are verified in Lean.\footnotemark
 \end{abstract}
+\footnotetext{The $S$-unit saturation, Dirichlet $S$-unit finite generation, and $p$-adic Kummer power separation steps of Lemma~\ref{lem:weight1-kummer}, and the pro-$p$ separation step reused in Lemma~\ref{lem:weight-ge2-bl}, are verified in Lean~4, together with 36 supporting algebraic and combinatorial steps from Sections~1--5 and Appendix~\ref{app:dold-kan}. The Galois-cohomological, motivic, and Tannakian arguments, and hence the full statements of Proposition~\ref{prop:2adic-density}, Theorems~\ref{thm:main-gpc} and~\ref{thm:optimal-path}, and Corollary~\ref{cor:ext-indep}, remain outside the formalization. We checked the proofs with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2.01/lean}}
 
 \section{Introduction}
 
@@ -1222,7 +1223,7 @@ Does there exist an analogous finite-length, ordinary-endpoint Tannakian generat
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \appendix
 
