@@ -2,13 +2,16 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
 \usepackage[margin=1in]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing,shapes.geometric}
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \def\UrlBreaks{\do\/\do-\do_}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \hypersetup{
   pdftitle={Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field},
@@ -83,14 +86,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25141986}{December 13, 2026, 03:46 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CPTCK.YXMUN}{mathpreprints.org/CPTCK.YXMUN}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and \'etale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\ZZ$, where simple extensions in Tate index~$1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\QQ(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights. Elementary steps of the proofs are verified in Lean.\footnotemark
+We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and \'etale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\ZZ$, where simple extensions in Tate index~$1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\QQ(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights.\footnotemark[2]
 \end{abstract}
-\footnotetext{The $S$-unit saturation, Dirichlet $S$-unit finite generation, and $p$-adic Kummer power separation steps of Lemma~\ref{lem:weight1-kummer}, and the pro-$p$ separation step reused in Lemma~\ref{lem:weight-ge2-bl}, are verified in Lean~4, together with 36 supporting algebraic and combinatorial steps from Sections~1--5 and Appendix~\ref{app:dold-kan}. The Galois-cohomological, motivic, and Tannakian arguments, and hence the full statements of Proposition~\ref{prop:2adic-density}, Theorems~\ref{thm:main-gpc} and~\ref{thm:optimal-path}, and Corollary~\ref{cor:ext-indep}, remain outside the formalization. We checked the proofs with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2.01/lean}}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-13, 03:46 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25141986}{doi:10.5281/zenodo.25141986} (latest \href{https://doi.org/10.5281/zenodo.25141985}{25141985}) $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v1.04}{GitHub v1.04} $\cdot$ \href{https://hexagonmath.org/2612.01575}{Hexagon 2612.01575} $\cdot$ \href{https://mathpreprints.org/CPTCK.YXMUN/mv1/}{MathPreprints}
+\item \textbf{2026-12-17, 20:54 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25344622}{doi:10.5281/zenodo.25344622} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 21:55 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25545114}{doi:10.5281/zenodo.25545114} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). The 36 checked statements are supporting algebraic, number-theoretic, combinatorial, and homological steps from Sections~1--5 and Appendix~\ref{app:dold-kan}, including the $S$-unit saturation, Dirichlet $S$-unit finite generation, and integral pro-$2$ separation steps used in Lemmas~\ref{lem:weight1-kummer} and~\ref{lem:weight-ge2-bl}. All full paper-level motivic, Tannakian, cohomological, $K$-theoretic, and period-conjecture statements---including Theorems~\ref{thm:main-gpc} and~\ref{thm:optimal-path}, Corollary~\ref{cor:ext-indep}, and Proposition~\ref{prop:2adic-density}---are not formalized as stated.}
 
 \section{Introduction}
 
@@ -275,66 +284,6 @@ For the unramified subcategory $\MTM_{\QQ}(\ZZ)$ over $\ZZ$---shown by Brown~\ci
 \end{figure}
 
 In this paper we prove Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ over every number field $F \subset \CC$ and over $\Qbar$ (Figure~\ref{fig:mtm-landscape}, Table~\ref{tab:before-after}), together with a uniformly sharp ordinary-endpoint generation theorem relying solely on motivic universality~\cite{KRS26a,KRS26b,CMRR,Gon19b} and~\cite{DG05,DM82,Gon19a} (Figure~\ref{fig:optimal-length}; the external preprint inputs~\textbf{M1}, \textbf{P1}, \textbf{R1} are summarized in Section~\ref{subsec:provenance} and Table~\ref{tab:provenance}).
-
-For any number field $F \subset \Qbar$ equipped with the induced complex embedding $F \hookrightarrow \CC$, let $\omega_B : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the rational Betti fiber functor, let $\omega : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the canonical graded fiber functor $\omega(M) = \bigoplus_j \Hom(\QQ(j), \Gr^W_{-2j} M)$, and let $\omega_{\dR} : \MTM_{\QQ}(F) \to \VecCat_F$ be the filtered algebraic de~Rham fiber functor, canonically identified with $\omega \otimes_{\QQ} F$ by~\cite[Proposition~2.10]{DG05}. Put $\omega_{\dR,\Qbar} := \omega_{\dR} \otimes_F \Qbar \cong \omega \otimes_{\QQ} \Qbar$. For any full Tannakian subcategory $\mathcal{C} \subseteq \MTM_{\QQ}(F)$ (closed under finite direct sums, tensor products, duals, and subquotients), define its Betti motivic Galois group and comparison torsor by
-\[
-  H_{\mathcal{C}} := \Aut^\otimes(\omega_B|_{\mathcal{C}}),
-  \qquad
-  \mathcal{T}_{\mathcal{C}} := \Isom^\otimes\!\bigl(\omega_B|_{\mathcal{C}} \otimes_{\QQ} \Qbar,\; \omega_{\dR,\Qbar}|_{\mathcal{C}}\bigr).
-\]
-Evaluation at the Betti--de~Rham comparison point $P_{\mathcal{C}} \in \mathcal{T}_{\mathcal{C}}(\CC)$ defines the period homomorphism $\per_{\mathcal{C}} : \Qbar[\mathcal{T}_{\mathcal{C}}] \to \CC$. Passing to the cofiltered limit over finitely generated subcategories gives $H_F$ and $\mathcal{T}_F$ (with coordinate ring $\Qbar[\mathcal{T}_F] = \varinjlim_{\mathcal{C}} \Qbar[\mathcal{T}_{\mathcal{C}}]$ and period homomorphism $\per_F : \Qbar[\mathcal{T}_F] \to \CC$), and taking the $2$-colimit over all number fields $F \subset \Qbar$ gives $\MTM_{\QQ}(\Qbar)$ and $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$.
-
-\begin{theorem}[Grothendieck's Period Conjecture for $\MTM_{\QQ}(F)$ and $\MTM_{\QQ}(\Qbar)$]
-\label{thm:main-gpc}
-Building on the motivic universality inputs~\cite{KRS26a,KRS26b} and~\cite{CMRR,Gon19b} \textup{(\textbf{M1})}, the period orbit bound~\cite[Theorem~7.3 and \S8.1]{OAI-Mon} \textup{(\textbf{P1})}, and the $p$-adic \'etale realization compatibility~\cite[Lemma~3.1, Proposition~3.2, Lemma~3.3, and Appendix~A]{OAI-OZ} \textup{(\textbf{R1})}:
-\begin{enumerate}
-\item For every number field $F \subset \Qbar \subset \CC$, the period homomorphism
-\[
-  \per_F : \Qbar[\mathcal{T}_F] \longrightarrow \CC
-\]
-is injective, and therefore induces an isomorphism onto the $\Qbar$-algebra generated by all periods of $\MTM_{\QQ}(F)$.
-\item Equivalently, for every object $M \in \MTM_{\QQ}(F)$, writing $\langle M \rangle := \langle M \rangle^\otimes$ for the full Tannakian subcategory generated by $M$, with Betti motivic Galois group $H_{\langle M \rangle} = \Aut^\otimes(\omega_B|_{\langle M \rangle})$ and period matrix $P_M$ in rational Betti and algebraic de~Rham bases,
-\[
-  \trdeg_{\Qbar} \Qbar(P_M) \;=\; \dim H_{\langle M \rangle},
-\]
-and the Zariski closure of $P_M$ over $\Qbar$ inside $\Isom(\omega_B(M)\otimes_{\QQ}\Qbar, \omega_{\dR,\Qbar}(M))$ is the entire comparison torsor $\mathcal{T}_{\langle M \rangle}$.
-\item Passing to the filtered colimit $\MTM_{\QQ}(\Qbar) = 2\text{-}\varinjlim_F \MTM_{\QQ}(F)$, the period homomorphism $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$ is injective; Grothendieck's period conjecture holds for every rational mixed Tate motive over $\Qbar$.
-\end{enumerate}
-\end{theorem}
-
-Our first structural theorem---proved directly from~\cite{KRS26a,KRS26b}, \cite{CMRR,Gon19b}, \cite{DG05}, \cite{DM82}, and~\cite{Gon19a}, independently of~\cite{OAI-Mon,OAI-OZ}---eliminates tangential basepoints from the smooth-affine cohomological realization and determines the exact minimal uniform path truncation length required to generate finite families of prescribed Tate-index span in $\MTM_{\QQ}(F)$. For a finite subset $S \subset F$ and points $x, y \in X_S(F) := (\AAaff^1_F \setminus S)(F)$, let $P_{y,x}(X_S)$ be the motivic unipotent path torsor from $x$ to $y$ on $X_S = \AAaff^1_F \setminus S$, and let $T_N(X_S; x, y) := W_{2N}\mathcal{O}(P_{y,x}(X_S))$ denote its truncation to functions of length at most $N$ (with Tate constituents in $[-N, 0]$, and analogously for tangential basepoints as in~\cite[\S4.3]{DG05}).
-
-\begin{theorem}[Optimal-Length Ordinary-Path Tannakian Generation]
-\label{thm:optimal-path}
-Let $F$ be a number field and let $M_1, \dots, M_r$ be objects of $\MTM_{\QQ}(F)$ whose Tate constituents $\QQ(j)$ satisfy $a \le j \le b$. Set $d := b - a \ge 0$.
-\begin{enumerate}
-\item \textup{(Uniform generation in length $d$, building on~\textbf{M1}.)} If $d = 0$, then each $M_i$ belongs to $\langle \QQ(1) \rangle^\otimes$. If $d \ge 1$, then there exists a finite subset $S \subset F \setminus \{0, 1\}$ such that each $M_i$ belongs to the full Tannakian subcategory
-\begin{equation}
-\label{eq:single-path-gen}
-  \bigl\langle \QQ(1),\; T_d(X_S;\, 0, 1) \bigr\rangle^\otimes \;\subseteq\; \MTM_{\QQ}(F),
-\end{equation}
-closed under finite direct sums, tensor products, duals, and subquotients.
-\item \textup{(Uniform sharpness, from~\cite{DG05} alone.)} For every number field $F$ and every integer $d \ge 1$, there exists an object $M \in \MTM_{\QQ}(F)$ with Tate constituents in $[0, d]$ that does not belong to the Tannakian subcategory generated by $\QQ(1)$ together with any collection (finite or infinite) of ordinary or tangential path truncations $T_m(X_{S_\alpha}; a_\alpha, b_\alpha)$ of length $m \le d - 1$. Thus $d$ is the least uniform path length in~\eqref{eq:single-path-gen}.
-\end{enumerate}
-\end{theorem}
-
-For arithmetic and geometric applications---including higher Borel regulators, Dirichlet $L$-values, and hyperbolic $3$-manifold volumes---we isolate the following direct consequence of Theorem~\ref{thm:main-gpc} for $2$-step extensions across all positive Tate indices. For each $n \ge 1$, let $e_{\QQ(n),B}$ and $e_{\QQ(n),\dR}$ denote the canonical rational Betti and algebraic de~Rham basis vectors of $\QQ(n) = H_1(\Gm)^{\otimes n}$, normalized so that $P_{\QQ(n)}(e_{\QQ(n),B}) = (2\pi i)^n e_{\QQ(n),\dR}$.
-
-\begin{corollary}[Joint Algebraic Independence of Independent Extension Periods]
-\label{cor:ext-indep}
-Let $F \subset \Qbar \subset \CC$ be a number field, let $1 \le n_1 < n_2 < \dots < n_r$ be positive integers, and for each $1 \le k \le r$, let $x_{k,1}, \dots, x_{k,m_k} \in \Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n_k)) \cong H^1_{\mot}(F, \QQ(n_k))$ be $\QQ$-linearly independent. Represent each $x_{k,\ell}$ by an extension $0 \to \QQ(n_k) \to E_{k,\ell} \to \QQ(0) \to 0$ in $\MTM_{\QQ}(F)$, let $e_{\dR} \in \Fil^0\omega_{\dR}(E_{k,\ell})$ be the unique algebraic de~Rham lift of $1 \in F = \Fil^0\omega_{\dR}(\QQ(0))$, let $e_B \in \omega_B(E_{k,\ell})$ be any rational Betti lift of $1 \in \QQ$, and define $z(x_{k,\ell}) \in \CC$ (well-defined modulo $(2\pi i)^{n_k}\QQ$) by
-\[
-  P_{E_{k,\ell}}(e_B) = e_{\dR} + z(x_{k,\ell})\, e_{\QQ(n_k),\dR},
-  \qquad
-  P_{E_{k,\ell}}(e_{\QQ(n_k),B}) = (2\pi i)^{n_k} e_{\QQ(n_k),\dR}.
-\]
-Then the $\sum_{k=1}^r m_k$ complex numbers $\{z(x_{k,\ell}) : 1 \le k \le r,\ 1 \le \ell \le m_k\}$ are jointly algebraically independent over $\Qbar(\pi)$.
-\end{corollary}
-
-\begin{remark}[Relation to prior $n = 1$ results on logarithms and four exponentials]
-\label{rem:alg-indep-logs}
-Specializing Corollary~\ref{cor:ext-indep} to $r = 1$, $n_1 = 1$ (where $H^1_{\mot}(F, \QQ(1)) \cong F^\times \otimes_{\ZZ} \QQ$ and $z([a]) \equiv \pm\log a \pmod{2\pi i\QQ}$) yields an independent mixed-Tate proof of the full algebraic independence of logarithms of multiplicatively independent algebraic numbers over $\Qbar(\pi)$ and of the four exponentials conjecture---extending Baker's linear-independence theorem~\cite{Bak66} and the $\Gm$ case of W\"ustholz's analytic subgroup theorem~\cite{Wus89}, reflecting Bertolin's equivalence between Grothendieck's period conjecture for Kummer $1$-motives and the logarithmic case of Schanuel's conjecture~\cite[Corollary~1.3 and \S3.5]{Ber02}, and matching the separate $n = 1$ statements deduced in the December~2026 preprint~\cite[Corollary~1.3 and \S3]{OAI-Sch} from its claimed proof of Schanuel's conjecture (which is not used as an input here). The new transcendence content of Corollary~\ref{cor:ext-indep} is the joint all-weight $n \ge 1$ algebraic independence linking logarithms ($n = 1$) with higher extension periods across all even and odd Tate indices $n \ge 2$.
-\end{remark}
 
 \begin{figure}[t]
 \centering
@@ -541,10 +490,72 @@ Motivic universality preprints~\cite{KRS26a,KRS26b} generated $\MTM_{\QQ}(F)$ vi
 \label{tab:before-after}
 \end{table}
 
+For any number field $F \subset \Qbar$ equipped with the induced complex embedding $F \hookrightarrow \CC$, let $\omega_B : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the rational Betti fiber functor, let $\omega : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the canonical graded fiber functor $\omega(M) = \bigoplus_j \Hom(\QQ(j), \Gr^W_{-2j} M)$, and let $\omega_{\dR} : \MTM_{\QQ}(F) \to \VecCat_F$ be the filtered algebraic de~Rham fiber functor, canonically identified with $\omega \otimes_{\QQ} F$ by~\cite[Proposition~2.10]{DG05}. Put $\omega_{\dR,\Qbar} := \omega_{\dR} \otimes_F \Qbar \cong \omega \otimes_{\QQ} \Qbar$. For any full Tannakian subcategory $\mathcal{C} \subseteq \MTM_{\QQ}(F)$ (closed under finite direct sums, tensor products, duals, and subquotients), define its Betti motivic Galois group and comparison torsor by
+\[
+  H_{\mathcal{C}} := \Aut^\otimes(\omega_B|_{\mathcal{C}}),
+  \qquad
+  \mathcal{T}_{\mathcal{C}} := \Isom^\otimes\!\bigl(\omega_B|_{\mathcal{C}} \otimes_{\QQ} \Qbar,\; \omega_{\dR,\Qbar}|_{\mathcal{C}}\bigr).
+\]
+Evaluation at the Betti--de~Rham comparison point $P_{\mathcal{C}} \in \mathcal{T}_{\mathcal{C}}(\CC)$ defines the period homomorphism $\per_{\mathcal{C}} : \Qbar[\mathcal{T}_{\mathcal{C}}] \to \CC$. Passing to the cofiltered limit over finitely generated subcategories gives $H_F$ and $\mathcal{T}_F$ (with coordinate ring $\Qbar[\mathcal{T}_F] = \varinjlim_{\mathcal{C}} \Qbar[\mathcal{T}_{\mathcal{C}}]$ and period homomorphism $\per_F : \Qbar[\mathcal{T}_F] \to \CC$), and taking the $2$-colimit over all number fields $F \subset \Qbar$ gives $\MTM_{\QQ}(\Qbar)$ and $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$.
+
+\begin{theorem}[Grothendieck's Period Conjecture for $\MTM_{\QQ}(F)$ and $\MTM_{\QQ}(\Qbar)$]
+\label{thm:main-gpc}
+Building on the motivic universality inputs~\cite{KRS26a,KRS26b} and~\cite{CMRR,Gon19b} \textup{(\textbf{M1})}, the period orbit bound~\cite[Theorem~7.3 and \S8.1]{OAI-Mon} \textup{(\textbf{P1})}, and the $p$-adic \'etale realization compatibility~\cite[Lemma~3.1, Proposition~3.2, Lemma~3.3, and Appendix~A]{OAI-OZ} \textup{(\textbf{R1})}:
+\begin{enumerate}
+\item For every number field $F \subset \Qbar \subset \CC$, the period homomorphism
+\[
+  \per_F : \Qbar[\mathcal{T}_F] \longrightarrow \CC
+\]
+is injective, and therefore induces an isomorphism onto the $\Qbar$-algebra generated by all periods of $\MTM_{\QQ}(F)$.
+\item Equivalently, for every object $M \in \MTM_{\QQ}(F)$, writing $\langle M \rangle := \langle M \rangle^\otimes$ for the full Tannakian subcategory generated by $M$, with Betti motivic Galois group $H_{\langle M \rangle} = \Aut^\otimes(\omega_B|_{\langle M \rangle})$ and period matrix $P_M$ in rational Betti and algebraic de~Rham bases,
+\[
+  \trdeg_{\Qbar} \Qbar(P_M) \;=\; \dim H_{\langle M \rangle},
+\]
+and the Zariski closure of $P_M$ over $\Qbar$ inside $\Isom(\omega_B(M)\otimes_{\QQ}\Qbar, \omega_{\dR,\Qbar}(M))$ is the entire comparison torsor $\mathcal{T}_{\langle M \rangle}$.
+\item Passing to the filtered colimit $\MTM_{\QQ}(\Qbar) = 2\text{-}\varinjlim_F \MTM_{\QQ}(F)$, the period homomorphism $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$ is injective; Grothendieck's period conjecture holds for every rational mixed Tate motive over $\Qbar$.
+\end{enumerate}
+\end{theorem}
+
+Our first structural theorem---proved directly from~\cite{KRS26a,KRS26b}, \cite{CMRR,Gon19b}, \cite{DG05}, \cite{DM82}, and~\cite{Gon19a}, independently of~\cite{OAI-Mon,OAI-OZ}---eliminates tangential basepoints from the smooth-affine cohomological realization and determines the exact minimal uniform path truncation length required to generate finite families of prescribed Tate-index span in $\MTM_{\QQ}(F)$. For a finite subset $S \subset F$ and points $x, y \in X_S(F) := (\AAaff^1_F \setminus S)(F)$, let $P_{y,x}(X_S)$ be the motivic unipotent path torsor from $x$ to $y$ on $X_S = \AAaff^1_F \setminus S$, and let $T_N(X_S; x, y) := W_{2N}\mathcal{O}(P_{y,x}(X_S))$ denote its truncation to functions of length at most $N$ (with Tate constituents in $[-N, 0]$, and analogously for tangential basepoints as in~\cite[\S4.3]{DG05}).
+
+\begin{theorem}[Optimal-Length Ordinary-Path Tannakian Generation]
+\label{thm:optimal-path}
+Let $F$ be a number field and let $M_1, \dots, M_r$ be objects of $\MTM_{\QQ}(F)$ whose Tate constituents $\QQ(j)$ satisfy $a \le j \le b$. Set $d := b - a \ge 0$.
+\begin{enumerate}
+\item \textup{(Uniform generation in length $d$, building on~\textbf{M1}.)} If $d = 0$, then each $M_i$ belongs to $\langle \QQ(1) \rangle^\otimes$. If $d \ge 1$, then there exists a finite subset $S \subset F \setminus \{0, 1\}$ such that each $M_i$ belongs to the full Tannakian subcategory
+\begin{equation}
+\label{eq:single-path-gen}
+  \bigl\langle \QQ(1),\; T_d(X_S;\, 0, 1) \bigr\rangle^\otimes \;\subseteq\; \MTM_{\QQ}(F),
+\end{equation}
+closed under finite direct sums, tensor products, duals, and subquotients.
+\item \textup{(Uniform sharpness, from~\cite{DG05} alone.)} For every number field $F$ and every integer $d \ge 1$, there exists an object $M \in \MTM_{\QQ}(F)$ with Tate constituents in $[0, d]$ that does not belong to the Tannakian subcategory generated by $\QQ(1)$ together with any collection (finite or infinite) of ordinary or tangential path truncations $T_m(X_{S_\alpha}; a_\alpha, b_\alpha)$ of length $m \le d - 1$. Thus $d$ is the least uniform path length in~\eqref{eq:single-path-gen}.
+\end{enumerate}
+\end{theorem}
+
+For arithmetic and geometric applications---including higher Borel regulators, Dirichlet $L$-values, and hyperbolic $3$-manifold volumes---we isolate the following direct consequence of Theorem~\ref{thm:main-gpc} for $2$-step extensions across all positive Tate indices. For each $n \ge 1$, let $e_{\QQ(n),B}$ and $e_{\QQ(n),\dR}$ denote the canonical rational Betti and algebraic de~Rham basis vectors of $\QQ(n) = H_1(\Gm)^{\otimes n}$, normalized so that $P_{\QQ(n)}(e_{\QQ(n),B}) = (2\pi i)^n e_{\QQ(n),\dR}$.
+
+\begin{corollary}[Joint Algebraic Independence of Independent Extension Periods]
+\label{cor:ext-indep}
+Let $F \subset \Qbar \subset \CC$ be a number field, let $1 \le n_1 < n_2 < \dots < n_r$ be positive integers, and for each $1 \le k \le r$, let $x_{k,1}, \dots, x_{k,m_k} \in \Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n_k)) \cong H^1_{\mot}(F, \QQ(n_k))$ be $\QQ$-linearly independent. Represent each $x_{k,\ell}$ by an extension $0 \to \QQ(n_k) \to E_{k,\ell} \to \QQ(0) \to 0$ in $\MTM_{\QQ}(F)$, let $e_{\dR} \in \Fil^0\omega_{\dR}(E_{k,\ell})$ be the unique algebraic de~Rham lift of $1 \in F = \Fil^0\omega_{\dR}(\QQ(0))$, let $e_B \in \omega_B(E_{k,\ell})$ be any rational Betti lift of $1 \in \QQ$, and define $z(x_{k,\ell}) \in \CC$ (well-defined modulo $(2\pi i)^{n_k}\QQ$) by
+\[
+  P_{E_{k,\ell}}(e_B) = e_{\dR} + z(x_{k,\ell})\, e_{\QQ(n_k),\dR},
+  \qquad
+  P_{E_{k,\ell}}(e_{\QQ(n_k),B}) = (2\pi i)^{n_k} e_{\QQ(n_k),\dR}.
+\]
+Then the $\sum_{k=1}^r m_k$ complex numbers $\{z(x_{k,\ell}) : 1 \le k \le r,\ 1 \le \ell \le m_k\}$ are jointly algebraically independent over $\Qbar(\pi)$.
+\end{corollary}
+
+\begin{remark}[Relation to prior $n = 1$ results on logarithms and four exponentials]
+\label{rem:alg-indep-logs}
+Specializing Corollary~\ref{cor:ext-indep} to $r = 1$, $n_1 = 1$ (where $H^1_{\mot}(F, \QQ(1)) \cong F^\times \otimes_{\ZZ} \QQ$ and $z([a]) \equiv \pm\log a \pmod{2\pi i\QQ}$) yields an independent mixed-Tate proof of the full algebraic independence of logarithms of multiplicatively independent algebraic numbers over $\Qbar(\pi)$ and of the four exponentials conjecture---extending Baker's linear-independence theorem~\cite{Bak66} and the $\Gm$ case of W\"ustholz's analytic subgroup theorem~\cite{Wus89}, reflecting Bertolin's equivalence between Grothendieck's period conjecture for Kummer $1$-motives and the logarithmic case of Schanuel's conjecture~\cite[Corollary~1.3 and \S3.5]{Ber02}, and matching the separate $n = 1$ statements deduced in the December~2026 preprint~\cite[Corollary~1.3 and \S3]{OAI-Sch} from its claimed proof of Schanuel's conjecture (which is not used as an input here). The new transcendence content of Corollary~\ref{cor:ext-indep} is the joint all-weight $n \ge 1$ algebraic independence linking logarithms ($n = 1$) with higher extension periods across all even and odd Tate indices $n \ge 2$.
+\end{remark}
+
+
+
 \subsection{Cited recent preprints}
 \label{subsec:provenance}
 
-Theorem~\ref{thm:main-gpc} builds on six unrefereed preprints~\cite{KRS26a,KRS26b,CMRR,Gon19b,OAI-Mon,OAI-OZ}, grouped into three external inputs~\textbf{M1}, \textbf{P1}, and~\textbf{R1} in Table~\ref{tab:provenance} and stated precisely in Sections~\ref{subsec:lie-coalgebra} and~\ref{subsec:upstream-p1-r1} (the preprint~\cite{OAI-Sch} is cited only as prior context in Remark~\ref{rem:alg-indep-logs} and is not used as an input). Section~\ref{sec:optimal-path} (Theorem~\ref{thm:optimal-path}(1)) relies solely on~\textbf{M1} (while Theorem~\ref{thm:optimal-path}(2) uses only~\cite{DG05}), Section~\ref{sec:density} uses only~\textbf{R1}, and Sections~\ref{sec:smooth-affine} and~\ref{sec:proof-gpc} combine~\textbf{M1}, \textbf{P1}, and~\textbf{R1}.
+Theorem~\ref{thm:main-gpc} builds on six recent preprints~\cite{KRS26a,KRS26b,CMRR,Gon19b,OAI-Mon,OAI-OZ}, grouped into three external inputs~\textbf{M1}, \textbf{P1}, and~\textbf{R1} in Table~\ref{tab:provenance} and stated precisely in Sections~\ref{subsec:lie-coalgebra} and~\ref{subsec:upstream-p1-r1} (the preprint~\cite{OAI-Sch} is cited only as prior context in Remark~\ref{rem:alg-indep-logs} and is not used as an input). Section~\ref{sec:optimal-path} (Theorem~\ref{thm:optimal-path}(1)) relies solely on~\textbf{M1} (while Theorem~\ref{thm:optimal-path}(2) uses only~\cite{DG05}), Section~\ref{sec:density} uses only~\textbf{R1}, and Sections~\ref{sec:smooth-affine} and~\ref{sec:proof-gpc} combine~\textbf{M1}, \textbf{P1}, and~\textbf{R1}.
 
 \begin{table}[ht]
 \centering
@@ -562,7 +573,7 @@ Theorem~\ref{thm:main-gpc} builds on six unrefereed preprints~\cite{KRS26a,KRS26
 \bottomrule
 \end{tabular}
 \vspace{0.4em}
-\caption{External unrefereed preprints used as inputs (full bibliographic details and archive identifiers or repository links appear in the References).}
+\caption{External recent preprints used as inputs (full bibliographic details and archive identifiers or repository links appear in the References).}
 \label{tab:provenance}
 \end{table}
 
@@ -1223,7 +1234,7 @@ Does there exist an analogous finite-length, ordinary-endpoint Tannakian generat
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 
