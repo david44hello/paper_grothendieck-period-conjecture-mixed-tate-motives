@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, please cite it as below."
 type: article
 title: "Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field"
-version: "3"
+version: "v4"
 date-released: "2026-12-22"
 doi: "10.5281/zenodo.25141985"
 url: "https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives"

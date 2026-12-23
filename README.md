@@ -3,7 +3,7 @@
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Version:** `v3` (2026-12-22)  
 **Permanent record:** https://mathpreprints.org/CPTCK.YXMUN  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25545114  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25549531  
 **Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25141985  
 **Hexagon Math:** https://hexagonmath.org/2612.01575
 
@@ -17,8 +17,8 @@ Lean 4 source: https://github.com/david44hello/paper_grothendieck-period-conject
 
 ## Repository Contents
 
-- `paper/grothendieck_period_conjecture_mixed_tate_motives_v3.pdf` — Frozen `v3` manuscript PDF.
-- `paper/grothendieck_period_conjecture_mixed_tate_motives_v3.tex` — Standalone single-file public LaTeX source with all 4 TikZ figures inlined.
+- `paper/grothendieck_period_conjecture_mixed_tate_motives_v4.pdf` — Frozen `v3` manuscript PDF.
+- `paper/grothendieck_period_conjecture_mixed_tate_motives_v4.tex` — Standalone single-file public LaTeX source with all 4 TikZ figures inlined.
 - `CITATION.cff` — Machine-readable citation metadata.
 - `SHA256SUMS` — SHA-256 checksums for tracked files on `main`.
 

@@ -1,0 +1,1378 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing,shapes.geometric}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+\hypersetup{
+  pdftitle={Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\MTM}{MTM}
+\DeclareMathOperator{\DMT}{DMT}
+\DeclareMathOperator{\DM}{DM}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\VecCat}{Vec}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Cor}{Cor}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\cd}{cd}
+\DeclareMathOperator{\cofib}{cofib}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\cor}{cor}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tors}{tors}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\AAaff}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\mot}{\mathrm{mot}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\gm}{\mathrm{gm}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\fraku}{\mathfrak{u}}
+\newcommand{\frakp}{\mathfrak{p}}
+
+\title[Grothendieck's Period Conjecture for Mixed Tate Motives]{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11J81, 14F42; Secondary 11G55, 14F35, 19F27}
+\keywords{Grothendieck's period conjecture, mixed Tate motives, motivic fundamental groupoid, Tannakian generation, $2$-adic Galois density}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25141986}{December 12, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CPTCK.YXMUN}{mathpreprints.org/CPTCK.YXMUN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove Grothendieck's (1966) period conjecture for rational mixed Tate motives over every number field and over the algebraic numbers, building on the motivic universality preprints of Kupers, Rudenko, and Sierra (2026) and the period orbit bound and \'etale realization preprints of OpenAI (2026). A recent preprint of OpenAI (2026) treated only unramified mixed Tate motives over $\ZZ$, where simple extensions in Tate index~$1$ and in even Tate indices vanish. Directly from motivic universality, we prove that every finite family of Tate-index span $d \ge 1$ over a number field $F$ is generated over $F$ by $\QQ(1)$ and a single length-$d$ path torsor between $0$ and $1$ on a punctured affine line, with $d$ uniformly optimal. Smooth-affine realization and all-weights $2$-adic Galois density then yield injectivity of the period map and joint algebraic independence of independent extension periods across all weights.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-13, 03:46 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25141986}{doi:10.5281/zenodo.25141986} (latest \href{https://doi.org/10.5281/zenodo.25141985}{25141985}) $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v1.04}{GitHub v1.04} $\cdot$ \href{https://hexagonmath.org/2612.01575}{Hexagon 2612.01575} $\cdot$ \href{https://mathpreprints.org/CPTCK.YXMUN/mv1/}{MathPreprints}
+\item \textbf{2026-12-17, 20:54 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25344622}{doi:10.5281/zenodo.25344622} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 22:05 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25545114}{doi:10.5281/zenodo.25545114} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 02:44 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25549531}{doi:10.5281/zenodo.25549531} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_grothendieck-period-conjecture-mixed-tate-motives/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). The 36 checked statements are supporting algebraic, number-theoretic, combinatorial, and homological steps from Sections~1--5 and Appendix~\ref{app:dold-kan}, including the $S$-unit saturation, Dirichlet $S$-unit finite generation, and integral pro-$2$ separation steps used in Lemmas~\ref{lem:weight1-kummer} and~\ref{lem:weight-ge2-bl}. All full paper-level motivic, Tannakian, cohomological, $K$-theoretic, and period-conjecture statements---including Theorems~\ref{thm:main-gpc} and~\ref{thm:optimal-path}, Corollary~\ref{cor:ext-indep}, and Proposition~\ref{prop:2adic-density}---are not formalized as stated.}
+
+\section{Introduction}
+
+In footnote~(10) of his 1966 paper on algebraic de~Rham cohomology~\cite[p.~102]{Gro66}, Grothendieck proposed that algebraic relations among periods of algebraic varieties over number fields should originate from algebraic cycles; in the subsequent Tannakian framework for mixed motives~\cite[\S23.4.1]{And04},~\cite[Ch.~13]{HMS17}, Grothendieck's period conjecture asserts that every polynomial relation over the field $\Qbar \subset \CC$ of algebraic numbers among entries of the Betti--de~Rham comparison matrix of a motive is forced by its motivic Galois group. Across the categories $\MTM_{\QQ}(F)$ of rational mixed Tate motives as $F \subset \CC$ varies over number fields---constructed by Levine~\cite{Lev93} and Deligne--Goncharov~\cite{DG05}, and equivalently within their $2$-colimit $\MTM_{\QQ}(\Qbar)$---the periods encompass $2\pi i$, logarithms of algebraic numbers, multiple polylogarithms at algebraic arguments, Borel higher regulators, Dedekind zeta values at integers $n \ge 2$, non-critical Dirichlet $L$-values at positive integers, volumes of finite-volume hyperbolic $3$-manifolds, and cyclotomic multiple zeta values.
+
+For the unramified subcategory $\MTM_{\QQ}(\ZZ)$ over $\ZZ$---shown by Brown~\cite{Bro12} to be generated by motivic multiple zeta values---a recent preprint of OpenAI~\cite[Proposition~5.1 and Theorems~1.1--1.2]{OAI-OZ} deduced Grothendieck's period conjecture from the period orbit bound proved in the recent preprint~\cite[Theorem~7.3]{OAI-Mon}, concluding (together with Brown's generation theorem~\cite{Bro12}) the algebraic independence of $\pi, \zeta(3), \zeta(5), \dots$ and the $\QQ$-linear independence of Hoffman's basis. Let $r_1(F)$ and $r_2(F)$ be the numbers of real embeddings and conjugate pairs of non-real embeddings of $F$, and call $n$ the \emph{Tate index} of $\QQ(n)$, which has motivic weight $-2n$. In $\MTM_{\QQ}(\ZZ)$, simple ($\Ext^1$) extensions vanish in Tate index~$1$ ($\ZZ^\times \otimes \QQ = 0$) and in every even Tate index ($r_2(\QQ) = 0$). Over a general number field $F \subset \CC$, both the infinite-dimensional Kummer space $\Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(1)) \cong F^\times \otimes \QQ$ and $\Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n)) \cong K_{2n-1}(F) \otimes \QQ$ of rank $r_2(F)$ (even $n \ge 2$) and $r_1(F) + r_2(F)$ (odd $n \ge 3$) enter, and Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ remained open for every $F$---even for $F = \QQ$ with ramification.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{priorGreenFill}{HTML}{CFEBD9}
+\definecolor{priorGreenEdge}{HTML}{2E7D4F}
+\definecolor{newGreenFill}{HTML}{4FA66E}
+\definecolor{newGreenHatch}{HTML}{1D5C36}
+\definecolor{newGreenEdge}{HTML}{144728}
+\definecolor{openGreyFill}{HTML}{ECEFF2}
+\definecolor{openGreyEdge}{HTML}{7A848E}
+\definecolor{zeroEdge}{HTML}{C6CDD4}
+\definecolor{zeroText}{HTML}{8B95A0}
+
+\def\cw{1.48}      %
+\def\rh{0.78}      %
+\def\xdiv{10.96}   %
+\def\xall{11.12}   %
+\def\wall{1.60}    %
+
+\newcommand{\drawMTMGrid}[2]{%
+  \begin{scope}[yshift=#1 cm]
+    \def\ryA{0.00}
+    \def\ryB{0.88}
+    \def\ryC{1.76}
+    \def\ryD{2.90}
+
+    \node[anchor=east, align=right] at (-0.12, \ryA+0.39) {$\operatorname{MTM}_{\mathbb{Q}}(\mathbb{Z})$\\[-2pt]{\scriptsize\color{black!65}(unramified)}};
+    \node[anchor=east, align=right] at (-0.12, \ryB+0.39) {$\operatorname{MTM}_{\mathbb{Q}}(\mathbb{Q})$\\[-2pt]{\scriptsize\color{black!65}($r_2=0$)}};
+    \node[anchor=east, align=right] at (-0.12, \ryC+0.39) {$\operatorname{MTM}_{\mathbb{Q}}(F)$\\[-2pt]{\fontsize{4.8}{5.6}\selectfont\color{black!65}(e.g.\ $r_2{\ge}1,\,r_1{+}r_2{\ge}2$)}};
+    \node[anchor=east, align=right] at (-0.12, \ryD+0.39) {$\operatorname{MTM}_{\mathbb{Q}}(\overline{\mathbb{Q}})$\\[-2pt]{\scriptsize\color{black!65}(colimit over $F$)}};
+
+    \draw[dashed, thick, black!55] (-2.26, 2.71) -- (\xall+\wall+0.04, 2.71);
+
+    \draw[densely dashed, thick, black!45] (\xdiv, -0.05) -- (\xdiv, \ryD+\rh+0.05);
+
+    \foreach \col in {0, 1, 3, 5} {
+      \fill[white] (\col*\cw, \ryA) rectangle ({(\col+1)*\cw-0.06}, \ryA+\rh);
+      \draw[zeroEdge, densely dotted, line width=0.6pt] (\col*\cw, \ryA) rectangle ({(\col+1)*\cw-0.06}, \ryA+\rh);
+      \node[text=zeroText] at ({(\col+0.5)*\cw-0.03}, \ryA+0.39) {$0$};
+    }
+    \foreach \col/\dimlbl in {2/1, 4/1, 6/1} {
+      \fill[priorGreenFill] (\col*\cw, \ryA) rectangle ({(\col+1)*\cw-0.06}, \ryA+\rh);
+      \draw[priorGreenEdge, line width=0.8pt] (\col*\cw, \ryA) rectangle ({(\col+1)*\cw-0.06}, \ryA+\rh);
+      \node[text=priorGreenEdge!85!black, align=center] at ({(\col+0.5)*\cw-0.03}, \ryA+0.39) {\scriptsize\textbf{Prior}\\[-2pt]{\tiny $\dim{=}\dimlbl$}};
+    }
+    \node[text=black!60, font=\scriptsize] at ({7*\cw+0.27}, \ryA+0.39) {$\cdots$};
+    \fill[priorGreenFill] (\xall, \ryA) rectangle (\xall+\wall, \ryA+\rh);
+    \draw[priorGreenEdge, line width=0.85pt] (\xall, \ryA) rectangle (\xall+\wall, \ryA+\rh);
+    \node[text=priorGreenEdge!85!black, align=center] at (\xall+0.5*\wall, \ryA+0.39) {\scriptsize\textbf{Prior}\\[-2pt]{\tiny (full cat.)}};
+
+    \foreach \col in {1, 3, 5} {
+      \fill[white] (\col*\cw, \ryB) rectangle ({(\col+1)*\cw-0.06}, \ryB+\rh);
+      \draw[zeroEdge, densely dotted, line width=0.6pt] (\col*\cw, \ryB) rectangle ({(\col+1)*\cw-0.06}, \ryB+\rh);
+      \node[text=zeroText] at ({(\col+0.5)*\cw-0.03}, \ryB+0.39) {$0$};
+    }
+    \foreach \col/\dimlbl in {2/1, 4/1, 6/1} {
+      \fill[priorGreenFill] (\col*\cw, \ryB) rectangle ({(\col+1)*\cw-0.06}, \ryB+\rh);
+      \draw[priorGreenEdge, line width=0.8pt] (\col*\cw, \ryB) rectangle ({(\col+1)*\cw-0.06}, \ryB+\rh);
+      \node[text=priorGreenEdge!85!black, align=center] at ({(\col+0.5)*\cw-0.03}, \ryB+0.39) {\scriptsize\textbf{Prior}\\[-2pt]{\tiny $\dim{=}\dimlbl$}};
+    }
+    \fill[priorGreenFill] (0, \ryB) rectangle ({\cw-0.06}, \ryB+\rh);
+    \draw[priorGreenEdge, line width=0.8pt] (0, \ryB) rectangle ({\cw-0.06}, \ryB+\rh);
+    \node[text=priorGreenEdge!85!black, align=center] at ({0.5*\cw-0.03}, \ryB+0.39) {\fontsize{5.3}{6.1}\selectfont\textbf{Prior}\\[-1.5pt]{\fontsize{4.3}{5.1}\selectfont [OAI-Sch]}};
+    \node[text=black!60, font=\scriptsize] at ({7*\cw+0.27}, \ryB+0.39) {$\cdots$};
+    \ifnum#2=0
+      \fill[openGreyFill] (\xall, \ryB) rectangle (\xall+\wall, \ryB+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\xall, \ryB) rectangle (\xall+\wall, \ryB+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\xall+0.5*\wall, \ryB+0.39) {\textbf{?}\\[-2pt]{\tiny Open}};
+    \else
+      \fill[newGreenFill] (\xall, \ryB) rectangle (\xall+\wall, \ryB+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\xall, \ryB) rectangle (\xall+\wall, \ryB+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\xall, \ryB) rectangle (\xall+\wall, \ryB+\rh);
+      \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.5pt, inner xsep=2.2pt, inner ysep=1.0pt, text=newGreenEdge, align=center] at (\xall+0.5*\wall, \ryB+0.39) {\scriptsize\textbf{NEW}\\[-2pt]{\tiny (full cat.)}};
+    \fi
+
+    \fill[priorGreenFill] (0, \ryC) rectangle ({\cw-0.06}, \ryC+\rh);
+    \draw[priorGreenEdge, line width=0.8pt] (0, \ryC) rectangle ({\cw-0.06}, \ryC+\rh);
+    \node[text=priorGreenEdge!85!black, align=center] at ({0.5*\cw-0.03}, \ryC+0.39) {\fontsize{5.3}{6.1}\selectfont\textbf{Prior}\\[-1.5pt]{\fontsize{4.3}{5.1}\selectfont [OAI-Sch]}};
+    \foreach \col/\dimlbl in {1/r_2, 2/r_1{+}r_2, 3/r_2, 4/r_1{+}r_2, 5/r_2, 6/r_1{+}r_2} {
+      \ifnum#2=0
+        \fill[openGreyFill] (\col*\cw, \ryC) rectangle ({(\col+1)*\cw-0.06}, \ryC+\rh);
+        \draw[openGreyEdge, dashed, line width=0.7pt] (\col*\cw, \ryC) rectangle ({(\col+1)*\cw-0.06}, \ryC+\rh);
+        \node[text=openGreyEdge!90!black, align=center] at ({(\col+0.5)*\cw-0.03}, \ryC+0.39) {\textbf{?}\\[-2pt]{\fontsize{4.9}{5.7}\selectfont $\dim{=}\dimlbl$}};
+      \else
+        \fill[newGreenFill] (\col*\cw, \ryC) rectangle ({(\col+1)*\cw-0.06}, \ryC+\rh);
+        \fill[pattern=north east lines, pattern color=newGreenHatch] (\col*\cw, \ryC) rectangle ({(\col+1)*\cw-0.06}, \ryC+\rh);
+        \draw[newGreenEdge, line width=0.9pt] (\col*\cw, \ryC) rectangle ({(\col+1)*\cw-0.06}, \ryC+\rh);
+        \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.2pt, inner xsep=1.2pt, inner ysep=0.9pt, text=newGreenEdge, align=center] at ({(\col+0.5)*\cw-0.03}, \ryC+0.39) {\fontsize{5.6}{6.4}\selectfont\textbf{NEW}\\[-1.8pt]{\fontsize{4.2}{5.0}\selectfont $\dim{=}\dimlbl$}};
+      \fi
+    }
+    \node[text=black!60, font=\scriptsize] at ({7*\cw+0.27}, \ryC+0.39) {$\cdots$};
+    \ifnum#2=0
+      \fill[openGreyFill] (\xall, \ryC) rectangle (\xall+\wall, \ryC+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\xall, \ryC) rectangle (\xall+\wall, \ryC+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\xall+0.5*\wall, \ryC+0.39) {\textbf{?}\\[-2pt]{\tiny Open}};
+    \else
+      \fill[newGreenFill] (\xall, \ryC) rectangle (\xall+\wall, \ryC+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\xall, \ryC) rectangle (\xall+\wall, \ryC+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\xall, \ryC) rectangle (\xall+\wall, \ryC+\rh);
+      \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.5pt, inner xsep=2.2pt, inner ysep=1.0pt, text=newGreenEdge, align=center] at (\xall+0.5*\wall, \ryC+0.39) {\scriptsize\textbf{NEW}\\[-2pt]{\tiny (full cat.)}};
+    \fi
+
+    \fill[priorGreenFill] (0, \ryD) rectangle ({\cw-0.06}, \ryD+\rh);
+    \draw[priorGreenEdge, line width=0.8pt] (0, \ryD) rectangle ({\cw-0.06}, \ryD+\rh);
+    \node[text=priorGreenEdge!85!black, align=center] at ({0.5*\cw-0.03}, \ryD+0.39) {\fontsize{5.3}{6.1}\selectfont\textbf{Prior}\\[-1.5pt]{\fontsize{4.3}{5.1}\selectfont [OAI-Sch]}};
+    \ifnum#2=0
+      \fill[openGreyFill] (\cw, \ryD) rectangle ({7*\cw-0.06}, \ryD+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cw, \ryD) rectangle ({7*\cw-0.06}, \ryD+\rh);
+      \node[text=openGreyEdge!90!black, font=\scriptsize] at ({4.0*\cw-0.03}, \ryD+0.39) {\textbf{?}\;\; Open for all Tate indices $n \ge 2$ over $\overline{\mathbb{Q}}$};
+      \fill[openGreyFill] (\xall, \ryD) rectangle (\xall+\wall, \ryD+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\xall, \ryD) rectangle (\xall+\wall, \ryD+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\xall+0.5*\wall, \ryD+0.39) {\textbf{?}\\[-2pt]{\tiny Open}};
+    \else
+      \fill[newGreenFill] (\cw, \ryD) rectangle ({7*\cw-0.06}, \ryD+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cw, \ryD) rectangle ({7*\cw-0.06}, \ryD+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\cw, \ryD) rectangle ({7*\cw-0.06}, \ryD+\rh);
+      \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.8pt, inner xsep=3.5pt, inner ysep=1.8pt, text=newGreenEdge, font=\scriptsize] at ({4.0*\cw-0.03}, \ryD+0.39) {\textbf{NEW (Thm.\ 1.1(3)):} All $n \ge 2$ \& joint all-weight over $\overline{\mathbb{Q}}$};
+      \fill[newGreenFill] (\xall, \ryD) rectangle (\xall+\wall, \ryD+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\xall, \ryD) rectangle (\xall+\wall, \ryD+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\xall, \ryD) rectangle (\xall+\wall, \ryD+\rh);
+      \node[fill=white, fill opacity=1, text opacity=1, rounded corners=1.5pt, inner xsep=2.2pt, inner ysep=1.0pt, text=newGreenEdge, align=center] at (\xall+0.5*\wall, \ryD+0.39) {\scriptsize\textbf{NEW}\\[-2pt]{\tiny (full cat.)}};
+    \fi
+    \node[text=black!60, font=\scriptsize] at ({7*\cw+0.27}, \ryD+0.39) {$\cdots$};
+
+    \foreach \col/\wt/\sub in {0/n=1/Kummer, 1/n=2/even, 2/n=3/odd, 3/n=4/even, 4/n=5/odd, 5/n=6/even, 6/n=7/odd} {
+      \node[anchor=north, align=center] at ({(\col+0.5)*\cw-0.03}, -0.08) {$\wt$\\[-2pt]{\tiny\color{black!65}(\sub)}};
+    }
+    \node[anchor=north, align=center] at (\xall+0.5*\wall, -0.08) {\scriptsize\textbf{All depths}\\[-2pt]{\tiny\color{black!65}(joint / full)}};
+  \end{scope}
+}
+
+\node[anchor=south, font=\small] at (5.24, 9.72) {\textbf{BEFORE}\;\;{\scriptsize (Prior preprints: [OAI-OZ] for $\operatorname{MTM}_{\mathbb{Q}}(\mathbb{Z})$; [OAI-Sch] for $n{=}1$ alone)}};
+\drawMTMGrid{5.88}{0}
+
+\draw[-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.8pt, newGreenEdge]
+  (5.24, 4.98) -- (5.24, 4.26)
+  node[midway, right=6pt, font=\footnotesize\bfseries, text=newGreenEdge] {Theorem 1.1 (This Paper)};
+
+\node[anchor=south, font=\small] at (5.24, 3.82) {\textbf{AFTER}\;\;{\scriptsize (This Paper: every $F \subset \mathbb{C}$ and $\overline{\mathbb{Q}}$, all $n \ge 2$, joint $n \ge 1$, all depths)}};
+\drawMTMGrid{0.0}{1}
+
+\node[font=\footnotesize\bfseries] at (5.24, -1.04) {Tate index $n \ge 1$ in $\operatorname{Ext}^1_{\operatorname{MTM}_{\mathbb{Q}}(B)}(\mathbb{Q}(0),\mathbb{Q}(n))$ \;(motivic weight $-2n$)};
+
+\begin{scope}[yshift=-1.82cm]
+  \coordinate (L1s) at (-2.12, 0.14);
+  \fill[priorGreenFill] ($(L1s)+(0,-0.12)$) rectangle ($(L1s)+(0.38,0.12)$);
+  \draw[priorGreenEdge, line width=0.8pt] ($(L1s)+(0,-0.12)$) rectangle ($(L1s)+(0.38,0.12)$);
+  \node[anchor=west, font=\fontsize{6.4}{7.4}\selectfont] (L1t) at ($(L1s)+(0.44,0)$) {Prior ([OAI-OZ] $\operatorname{MTM}_{\mathbb{Q}}(\mathbb{Z})$; [OAI-Sch] $n{=}1$)};
+
+  \coordinate (L2s) at ($(L1t.east)+(0.18,0)$);
+  \fill[newGreenFill] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.38,0.12)$);
+  \fill[pattern=north east lines, pattern color=newGreenHatch] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.38,0.12)$);
+  \draw[newGreenEdge, line width=0.9pt] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.38,0.12)$);
+  \node[anchor=west, font=\fontsize{6.4}{7.4}\selectfont] (L2t) at ($(L2s)+(0.44,0)$) {\textbf{NEW in this paper (Thm.\ 1.1)}};
+
+  \coordinate (L3s) at ($(L2t.east)+(0.18,0)$);
+  \fill[openGreyFill] ($(L3s)+(0,-0.12)$) rectangle ($(L3s)+(0.38,0.12)$);
+  \draw[openGreyEdge, dashed, line width=0.7pt] ($(L3s)+(0,-0.12)$) rectangle ($(L3s)+(0.38,0.12)$);
+  \node[anchor=west, font=\fontsize{6.4}{7.4}\selectfont] (L3t) at ($(L3s)+(0.44,0)$) {Open (\textbf{?})};
+
+  \coordinate (L4s) at ($(L3t.east)+(0.18,0)$);
+  \fill[white] ($(L4s)+(0,-0.12)$) rectangle ($(L4s)+(0.38,0.12)$);
+  \draw[zeroEdge, densely dotted, line width=0.7pt] ($(L4s)+(0,-0.12)$) rectangle ($(L4s)+(0.38,0.12)$);
+  \node[text=zeroText, font=\tiny] at ($(L4s)+(0.19,0)$) {$0$};
+  \node[anchor=west, font=\fontsize{6.4}{7.4}\selectfont] (L4t) at ($(L4s)+(0.44,0)$) {$\operatorname{Ext}^1 = 0$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Grothendieck's period conjecture across rational mixed Tate categories $\MTM_{\QQ}(B)$: simple extension spaces $\Ext^1_{\MTM_{\QQ}(B)}(\QQ(0), \QQ(n))$ by Tate index $n \ge 1$ together with the full category across all extension depths (rightmost column). Top (Before): the December~2026 preprint~\cite{OAI-OZ} addressed unramified $\MTM_{\QQ}(\ZZ)$ (whose simple extension spaces $\Ext^1(\QQ(0), \QQ(n))$ coincide with those of $\MTM_{\QQ}(\QQ)$ for all $n \ge 2$), and the December~2026 preprint~\cite[Corollary~1.3]{OAI-Sch} deduced separate $n = 1$ Kummer logarithm independence from its claimed proof of Schanuel's conjecture, while all even $n \ge 2$ when $r_2(F) > 0$, higher-rank odd $n \ge 3$, joint cross-weight transcendence linking $n = 1$ with $n \ge 2$, and the full ramified categories for $\QQ$, $F$, and $\Qbar$ remained open. Bottom (After, Theorem~\ref{thm:main-gpc}): injectivity of the period homomorphism holds across every Tate index $n \ge 2$, jointly across all weights $n \ge 1$, across all extension depths, and over every number field $F \subset \CC$ and $\Qbar$.}
+\label{fig:mtm-landscape}
+\end{figure}
+
+In this paper we prove Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ over every number field $F \subset \CC$ and over $\Qbar$ (Figure~\ref{fig:mtm-landscape}, Table~\ref{tab:before-after}), together with a uniformly sharp ordinary-endpoint generation theorem relying solely on motivic universality~\cite{KRS26a,KRS26b,CMRR,Gon19b} and~\cite{DG05,DM82,Gon19a} (Figure~\ref{fig:optimal-length}; the external preprint inputs~\textbf{M1}, \textbf{P1}, \textbf{R1} are summarized in Section~\ref{subsec:provenance} and Table~\ref{tab:provenance}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{priorGreenFill}{HTML}{CFEBD9}
+\definecolor{priorGreenEdge}{HTML}{2E7D4F}
+\definecolor{newGreenFill}{HTML}{5CBE7E}
+\definecolor{newGreenHatch}{HTML}{1E693B}
+\definecolor{newGreenEdge}{HTML}{144728}
+\definecolor{starGreen}{HTML}{00A86B}
+\definecolor{priorRedFill}{HTML}{F2C6C6}
+\definecolor{priorRedEdge}{HTML}{A63A3A}
+\definecolor{newRedFill}{HTML}{B83333}
+\definecolor{newRedHatch}{HTML}{630B0B}
+\definecolor{newRedEdge}{HTML}{590A0A}
+\definecolor{openGreyFill}{HTML}{ECEFF2}
+\definecolor{openGreyEdge}{HTML}{7A848E}
+
+\def\u{0.80} %
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\small] at (2.75*\u, 7.04*\u) {\textbf{BEFORE}};
+  \node[anchor=south, font=\scriptsize, text=black!70] at (2.75*\u, 6.62*\u) {\textit{Open for all $d \ge 2$ (beyond pure Tate \& Kummer)}};
+
+  \fill[priorGreenFill] (-0.38*\u, -0.38*\u) rectangle (0.38*\u, 0.38*\u);
+  \draw[priorGreenEdge, line width=0.85pt] (-0.38*\u, -0.38*\u) rectangle (0.38*\u, 0.38*\u);
+  \filldraw[fill=priorGreenEdge, draw=black, line width=0.5pt] (0, 0) circle (2.3pt);
+  \node[anchor=south, font=\tiny, text=priorGreenEdge!85!black, align=center] at (0.0*\u, 0.45*\u) {Pure\\[-1.5pt]Tate\\[-1.5pt]($d{=}0$)};
+
+  \fill[priorRedFill] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \fill[pattern=dots, pattern color=priorRedEdge!45] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \draw[priorRedEdge, line width=0.8pt] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \node[fill=priorRedFill, fill opacity=1, text opacity=1, inner xsep=1.2pt, inner ysep=0.8pt, font=\fontsize{4.2}{5.0}\selectfont, text=priorRedEdge!90!black] at (3.04*\u, 0.0*\u) {Trivial: $T_0 = \mathbb{Q}(0)$ fails uniformly ($d \ge 1$)};
+
+  \fill[priorGreenFill] (0.52*\u, 0.52*\u) rectangle (1.44*\u, 5.45*\u);
+  \draw[priorGreenEdge, line width=0.85pt] (0.52*\u, 0.52*\u) rectangle (1.44*\u, 5.45*\u);
+  \node[rotate=90, anchor=center, font=\tiny, text=priorGreenEdge!85!black] at (0.98*\u, 3.10*\u) {Prior: Kummer ($d{=}1$)};
+  \node[star, star points=5, star point ratio=2.1, fill=priorGreenFill, draw=priorGreenEdge, line width=0.7pt, inner sep=1.4pt] at (1.0*\u, 1.0*\u) {};
+
+  \fill[openGreyFill] (1.52*\u, 0.52*\u) rectangle (5.55*\u, 5.45*\u);
+  \draw[openGreyEdge, dashed, line width=0.75pt] (1.52*\u, 0.52*\u) rectangle (5.55*\u, 5.45*\u);
+
+  \foreach \dd in {2,3,4,5} {
+    \foreach \mm in {1,2,3,4,5} {
+      \fill[openGreyEdge!55] (\dd*\u, \mm*\u) circle (1.3pt);
+    }
+  }
+
+  \node[font=\huge\bfseries, text=openGreyEdge!85, inner sep=0pt] at (3.50*\u, 2.50*\u) {?};
+  \node[anchor=south west, fill=white, fill opacity=1, text opacity=1, draw=openGreyEdge!80, line width=0.7pt, rounded corners=2pt, inner xsep=3.0pt, inner ysep=1.8pt, align=center, font=\fontsize{5.0}{6.0}\selectfont, text=black!80]
+    (openbox) at (1.52*\u, 5.72*\u) {\textbf{OPEN ($d \ge 2$):} single ordinary path\\over $F$ \& minimal length $m$ unknown};
+  \draw[-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.9pt, openGreyEdge!90]
+    (3.52*\u, 5.72*\u) -- (3.52*\u, 5.45*\u);
+
+  \draw[->, thick] (-0.45*\u, -0.48*\u) -- (5.75*\u, -0.48*\u);
+  \draw[->, thick] (-0.45*\u, -0.48*\u) -- (-0.45*\u, 5.65*\u);
+  \foreach \dd in {0,1,2,3,4,5} {
+    \draw (\dd*\u, -0.48*\u) -- (\dd*\u, -0.58*\u) node[below, font=\scriptsize] {$\dd$};
+  }
+  \foreach \mm in {0,1,2,3,4,5} {
+    \draw (-0.45*\u, \mm*\u) -- (-0.55*\u, \mm*\u) node[left, font=\scriptsize] {$\mm$};
+  }
+  \node[font=\footnotesize] at (2.75*\u, -1.24*\u) {Tate-index span $d = b - a$};
+  \node[rotate=90, anchor=center, font=\footnotesize] at (-1.12*\u, 2.55*\u) {Path truncation length $m$};
+\end{scope}
+
+\draw[-{Stealth[length=3.0mm,width=2.2mm]}, line width=1.6pt, newGreenEdge]
+  (5.90*\u, 2.55*\u) -- (6.88*\u, 2.55*\u)
+  node[midway, above=3pt, font=\fontsize{6.3}{7.3}\selectfont\bfseries, text=newGreenEdge] {Thm.\ 1.2};
+
+\begin{scope}[xshift=8.22*\u cm]
+  \node[anchor=south, font=\small] at (3.60*\u, 7.04*\u) {\textbf{AFTER (This Paper)}};
+  \node[anchor=south, font=\scriptsize, text=newGreenEdge] at (3.60*\u, 6.62*\u) {\textit{Sharp threshold $m = d$ ($S$ depends on family)}};
+
+  \fill[priorGreenFill] (-0.38*\u, -0.38*\u) rectangle (0.38*\u, 0.38*\u);
+  \draw[priorGreenEdge, line width=0.85pt] (-0.38*\u, -0.38*\u) rectangle (0.38*\u, 0.38*\u);
+  \filldraw[fill=priorGreenEdge, draw=black, line width=0.5pt] (0, 0) circle (2.3pt);
+  \node[anchor=south, font=\tiny, text=priorGreenEdge!85!black, align=center] at (0.0*\u, 0.45*\u) {Pure\\[-1.5pt]Tate\\[-1.5pt]($d{=}0$)};
+
+  \fill[priorRedFill] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \fill[pattern=dots, pattern color=priorRedEdge!45] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \draw[priorRedEdge, line width=0.8pt] (0.52*\u, -0.38*\u) rectangle (5.55*\u, 0.38*\u);
+  \node[fill=priorRedFill, fill opacity=1, text opacity=1, inner xsep=1.2pt, inner ysep=0.8pt, font=\fontsize{4.2}{5.0}\selectfont, text=priorRedEdge!90!black] at (3.04*\u, 0.0*\u) {Trivial: $T_0 = \mathbb{Q}(0)$ fails uniformly ($d \ge 1$)};
+
+  \fill[priorGreenFill] (0.52*\u, 0.52*\u) rectangle (1.44*\u, 5.45*\u);
+  \draw[priorGreenEdge, line width=0.85pt] (0.52*\u, 0.52*\u) rectangle (1.44*\u, 5.45*\u);
+  \node[rotate=90, anchor=center, font=\tiny, text=priorGreenEdge!85!black] at (0.98*\u, 3.10*\u) {Prior: Kummer ($d{=}1$)};
+
+  \path[fill=newGreenFill]
+    (1.52*\u, 1.52*\u) -- (5.45*\u, 5.45*\u) -- (1.52*\u, 5.45*\u) -- cycle;
+  \path[pattern=north east lines, pattern color=newGreenHatch]
+    (1.52*\u, 1.52*\u) -- (5.45*\u, 5.45*\u) -- (1.52*\u, 5.45*\u) -- cycle;
+  \draw[newGreenEdge, line width=0.85pt]
+    (1.52*\u, 1.52*\u) -- (1.52*\u, 5.45*\u) -- (5.45*\u, 5.45*\u);
+
+  \path[fill=newRedFill]
+    (1.52*\u, 0.52*\u) -- (5.55*\u, 0.52*\u) -- (5.55*\u, 4.83*\u) -- (1.52*\u, 0.80*\u) -- cycle;
+  \path[pattern=crosshatch, pattern color=newRedHatch]
+    (1.52*\u, 0.52*\u) -- (5.55*\u, 0.52*\u) -- (5.55*\u, 4.83*\u) -- (1.52*\u, 0.80*\u) -- cycle;
+  \draw[newRedEdge, line width=0.85pt]
+    (1.52*\u, 0.52*\u) -- (5.55*\u, 0.52*\u) -- (5.55*\u, 4.83*\u) -- (1.52*\u, 0.80*\u) -- cycle;
+
+  \foreach \dd in {2,3,4,5} {
+    \foreach \mm in {1,2,3,4,5} {
+      \ifnum\mm<\dd
+        \filldraw[fill=white, draw=newRedEdge, line width=0.85pt] (\dd*\u, \mm*\u) circle (2.0pt);
+      \fi
+      \ifnum\mm>\dd
+        \filldraw[fill=white, draw=newGreenEdge, line width=0.8pt] (\dd*\u, \mm*\u) circle (1.95pt);
+      \fi
+    }
+  }
+
+  \draw[line width=1.2pt, densely dashed, priorGreenEdge] (0.65*\u, 0.65*\u) -- (1.52*\u, 1.52*\u);
+  \draw[line width=2.0pt, black] (1.52*\u, 1.52*\u) -- (5.45*\u, 5.45*\u);
+  \node[star, star points=5, star point ratio=2.1, fill=priorGreenFill, draw=priorGreenEdge, line width=0.7pt, inner sep=1.4pt] at (1.0*\u, 1.0*\u) {};
+  \foreach \k in {2,3,4,5} {
+    \node[star, star points=5, star point ratio=2.1, fill=starGreen, draw=black, line width=0.6pt, inner sep=1.6pt] at (\k*\u, \k*\u) {};
+  }
+
+  \node[anchor=south west, fill=white, fill opacity=1, text opacity=1, draw=newGreenEdge, line width=0.75pt, rounded corners=2pt, inner xsep=3.2pt, inner ysep=1.8pt, align=center, font=\fontsize{5.1}{6.1}\selectfont, text=newGreenEdge]
+    (sufbox) at (1.52*\u, 5.72*\u) {\textbf{NEW: SUFFICIENT} (Thm.\ 1.2(1))\\Single $T_m(X_S;0,1)$ over $F$ ($S$ depends on family)};
+  \draw[-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.9pt, newGreenEdge]
+    (2.65*\u, 5.72*\u) -- (2.65*\u, 5.45*\u);
+
+  \node[anchor=west, fill=white, fill opacity=1, text opacity=1, draw=newRedEdge, line width=0.75pt, rounded corners=2pt, inner xsep=2.8pt, inner ysep=2.2pt, align=center, font=\fontsize{5.0}{6.0}\selectfont, text=newRedEdge]
+    (impbox) at (6.02*\u, 2.25*\u) {\textbf{NEW: IMPOSSIBLE}\\Fails uniformly\\for every $F$, even\\$\infty$ ord./tang.\ paths\\($1{\le}m{<}d$, Thm.\ 1.2(2))};
+  \draw[-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.9pt, newRedEdge]
+    (impbox.west) -- (5.56*\u, 2.25*\u);
+
+  \node[rotate=45, anchor=center, fill=white, fill opacity=1, text opacity=1, inner xsep=1.5pt, inner ysep=0.5pt, font=\fontsize{4.5}{5.3}\selectfont, text=newGreenEdge]
+    at (3.88*\u, 3.52*\u) {\textbf{Optimal $m{=}d$} ($T_d$, dim $2d{+}1$)};
+
+  \draw[->, thick] (-0.45*\u, -0.48*\u) -- (5.75*\u, -0.48*\u);
+  \draw[->, thick] (-0.45*\u, -0.48*\u) -- (-0.45*\u, 5.65*\u);
+  \foreach \dd in {0,1,2,3,4,5} {
+    \draw (\dd*\u, -0.48*\u) -- (\dd*\u, -0.58*\u) node[below, font=\scriptsize] {$\dd$};
+  }
+  \foreach \mm in {0,1,2,3,4,5} {
+    \draw (-0.45*\u, \mm*\u) -- (-0.55*\u, \mm*\u) node[left, font=\scriptsize] {$\mm$};
+  }
+  \node[font=\footnotesize] at (2.75*\u, -1.24*\u) {Tate-index span $d = b - a$};
+\end{scope}
+
+\begin{scope}[yshift=-2.26cm]
+  \coordinate (R1a) at (0.30, 0.44);
+  \fill[priorGreenFill] ($(R1a)+(0,-0.12)$) rectangle ($(R1a)+(0.42,0.12)$);
+  \draw[priorGreenEdge, line width=0.8pt] ($(R1a)+(0,-0.12)$) rectangle ($(R1a)+(0.42,0.12)$);
+  \node[anchor=west, font=\scriptsize] (R1at) at ($(R1a)+(0.50,0)$) {Prior ($d{=}0$ \& Kummer $d{=}1$)};
+
+  \coordinate (R1b) at ($(R1at.east)+(0.46,0)$);
+  \fill[newGreenFill] ($(R1b)+(0,-0.12)$) rectangle ($(R1b)+(0.42,0.12)$);
+  \fill[pattern=north east lines, pattern color=newGreenHatch] ($(R1b)+(0,-0.12)$) rectangle ($(R1b)+(0.42,0.12)$);
+  \draw[newGreenEdge, line width=0.8pt] ($(R1b)+(0,-0.12)$) rectangle ($(R1b)+(0.42,0.12)$);
+  \node[anchor=west, font=\scriptsize] (R1bt) at ($(R1b)+(0.50,0)$) {\textbf{NEW sufficient} ($m \ge d$, $d \ge 2$)};
+
+  \coordinate (R1c) at ($(R1bt.east)+(0.48,0)$);
+  \node[star, star points=5, star point ratio=2.1, fill=starGreen, draw=black, line width=0.6pt, inner sep=1.5pt] at (R1c) {};
+  \node[anchor=west, font=\scriptsize] at ($(R1c)+(0.22,0)$) {\textbf{Optimal} $m=d$ ($T_d$, Cor.\ 3.3)};
+
+  \coordinate (R2a) at (0.48, -0.06);
+  \fill[priorRedFill] ($(R2a)+(0,-0.12)$) rectangle ($(R2a)+(0.42,0.12)$);
+  \fill[pattern=dots, pattern color=priorRedEdge!45] ($(R2a)+(0,-0.12)$) rectangle ($(R2a)+(0.42,0.12)$);
+  \draw[priorRedEdge, line width=0.8pt] ($(R2a)+(0,-0.12)$) rectangle ($(R2a)+(0.42,0.12)$);
+  \node[anchor=west, font=\scriptsize] (R2at) at ($(R2a)+(0.50,0)$) {Trivial ($m{=}0$, $T_0{=}\mathbb{Q}(0)$)};
+
+  \coordinate (R2b) at ($(R2at.east)+(0.48,0)$);
+  \fill[newRedFill] ($(R2b)+(0,-0.12)$) rectangle ($(R2b)+(0.42,0.12)$);
+  \fill[pattern=crosshatch, pattern color=newRedHatch] ($(R2b)+(0,-0.12)$) rectangle ($(R2b)+(0.42,0.12)$);
+  \draw[newRedEdge, line width=0.8pt] ($(R2b)+(0,-0.12)$) rectangle ($(R2b)+(0.42,0.12)$);
+  \node[anchor=west, font=\scriptsize] (R2bt) at ($(R2b)+(0.50,0)$) {\textbf{NEW impossible} ($1 \le m < d$, Thm.\ 1.2(2))};
+
+  \coordinate (R2c) at ($(R2bt.east)+(0.48,0)$);
+  \fill[openGreyFill] ($(R2c)+(0,-0.12)$) rectangle ($(R2c)+(0.42,0.12)$);
+  \draw[openGreyEdge, dashed, line width=0.7pt] ($(R2c)+(0,-0.12)$) rectangle ($(R2c)+(0.42,0.12)$);
+  \node[anchor=west, font=\scriptsize] at ($(R2c)+(0.50,0)$) {Open (\textbf{?})};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Sharp uniform path-length threshold in Theorem~\ref{thm:optimal-path} on the $(d, m)$ integer lattice, where $d = b - a$ is the Tate-index span and $m$ is the path truncation length. Left (Before): $(0, 0)$ is pure Tate, $m = 0$ ($d \ge 1$) fails uniformly ($T_0 = \QQ(0)$ generates only pure Tate objects), and $d = 1$ ($m \ge 1$) follows from Kummer path torsors~\cite[\S4.8]{DG05}; for $d \ge 2$, uniform single ordinary-endpoint path generation over $F$ remained open. Right (After): for every $d \ge 2$ and $m \ge d$, every finite family of span at most $d$ is generated by $\QQ(1)$ and a single ordinary-endpoint path torsor $T_m(X_S; 0, 1)$ over $F$ for a finite puncture set $S \subset F \setminus \{0, 1\}$ depending on the family (realizing smoothly in dimension $2d + 1$ along the optimal diagonal $m = d$, Corollary~\ref{cor:compat-pres}), while $1 \le m \le d - 1$ fails uniformly over every number field (some span-$d$ object escapes even arbitrarily many ordinary or tangential path truncations).}
+\label{fig:optimal-length}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+Recent preprint~\cite{OAI-OZ} treated Grothendieck's period conjecture only for unramified $\MTM_{\QQ}(\ZZ)$ (odd zeta values and MZVs; simple extensions in Tate index~$1$ and even Tate indices vanish); the December~2026 preprint~\cite{OAI-Sch} deduced separate $n = 1$ logarithms and four exponentials from its claimed proof of Schanuel's conjecture; motivic Lie coalgebra universality over number fields was proved in the preprint~\cite{KRS26b}. &
+\textbf{Grothendieck's period conjecture proved for $\MTM_{\QQ}(F)$ over every number field \mbox{$F \subset \CC$} and over $\Qbar$} (Theorem~\ref{thm:main-gpc}), yielding joint all-weight algebraic independence of independent extension periods across all Tate indices $n \ge 1$ (Corollary~\ref{cor:ext-indep}, recovering $n = 1$ via $\MTM$). \\
+\addlinespace[4pt]
+Motivic universality preprints~\cite{KRS26a,KRS26b} generated $\MTM_{\QQ}(F)$ via motivic correlators and families of tangential-basepoint path torsors (cf.~\cite{DG05}); for $d \ge 2$, no uniform single ordinary-endpoint path bound over $F$ was known. &
+\textbf{Single ordinary-endpoint path generation of uniformly sharp length $d$:} every finite family of Tate-index span $d \ge 1$ lies in $\langle \QQ(1), T_d(X_S; 0, 1) \rangle^\otimes$ over $F$ for a finite puncture set $S \subset F \setminus \{0, 1\}$ depending on the family (smooth-affine realization in dimension $2d + 1$), and length $m \le d - 1$ fails uniformly over every number field (Theorem~\ref{thm:optimal-path}, Corollary~\ref{cor:compat-pres}). \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+\caption{Summary of results compared with prior work.}
+\label{tab:before-after}
+\end{table}
+
+For any number field $F \subset \Qbar$ equipped with the induced complex embedding $F \hookrightarrow \CC$, let $\omega_B : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the rational Betti fiber functor, let $\omega : \MTM_{\QQ}(F) \to \VecCat_{\QQ}$ be the canonical graded fiber functor $\omega(M) = \bigoplus_j \Hom(\QQ(j), \Gr^W_{-2j} M)$, and let $\omega_{\dR} : \MTM_{\QQ}(F) \to \VecCat_F$ be the filtered algebraic de~Rham fiber functor, canonically identified with $\omega \otimes_{\QQ} F$ by~\cite[Proposition~2.10]{DG05}. Put $\omega_{\dR,\Qbar} := \omega_{\dR} \otimes_F \Qbar \cong \omega \otimes_{\QQ} \Qbar$. For any full Tannakian subcategory $\mathcal{C} \subseteq \MTM_{\QQ}(F)$ (closed under finite direct sums, tensor products, duals, and subquotients), define its Betti motivic Galois group and comparison torsor by
+\[
+  H_{\mathcal{C}} := \Aut^\otimes(\omega_B|_{\mathcal{C}}),
+  \qquad
+  \mathcal{T}_{\mathcal{C}} := \Isom^\otimes\!\bigl(\omega_B|_{\mathcal{C}} \otimes_{\QQ} \Qbar,\; \omega_{\dR,\Qbar}|_{\mathcal{C}}\bigr).
+\]
+Evaluation at the Betti--de~Rham comparison point $P_{\mathcal{C}} \in \mathcal{T}_{\mathcal{C}}(\CC)$ defines the period homomorphism $\per_{\mathcal{C}} : \Qbar[\mathcal{T}_{\mathcal{C}}] \to \CC$. Passing to the cofiltered limit over finitely generated subcategories gives $H_F$ and $\mathcal{T}_F$ (with coordinate ring $\Qbar[\mathcal{T}_F] = \varinjlim_{\mathcal{C}} \Qbar[\mathcal{T}_{\mathcal{C}}]$ and period homomorphism $\per_F : \Qbar[\mathcal{T}_F] \to \CC$), and taking the $2$-colimit over all number fields $F \subset \Qbar$ gives $\MTM_{\QQ}(\Qbar)$ and $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$.
+
+\begin{theorem}[Grothendieck's Period Conjecture for $\MTM_{\QQ}(F)$ and $\MTM_{\QQ}(\Qbar)$]
+\label{thm:main-gpc}
+Building on the motivic universality inputs~\cite{KRS26a,KRS26b} and~\cite{CMRR,Gon19b} \textup{(\textbf{M1})}, the period orbit bound~\cite[Theorem~7.3 and \S8.1]{OAI-Mon} \textup{(\textbf{P1})}, and the $p$-adic \'etale realization compatibility~\cite[Lemma~3.1, Proposition~3.2, Lemma~3.3, and Appendix~A]{OAI-OZ} \textup{(\textbf{R1})}:
+\begin{enumerate}
+\item For every number field $F \subset \Qbar \subset \CC$, the period homomorphism
+\[
+  \per_F : \Qbar[\mathcal{T}_F] \longrightarrow \CC
+\]
+is injective, and therefore induces an isomorphism onto the $\Qbar$-algebra generated by all periods of $\MTM_{\QQ}(F)$.
+\item Equivalently, for every object $M \in \MTM_{\QQ}(F)$, writing $\langle M \rangle := \langle M \rangle^\otimes$ for the full Tannakian subcategory generated by $M$, with Betti motivic Galois group $H_{\langle M \rangle} = \Aut^\otimes(\omega_B|_{\langle M \rangle})$ and period matrix $P_M$ in rational Betti and algebraic de~Rham bases,
+\[
+  \trdeg_{\Qbar} \Qbar(P_M) \;=\; \dim H_{\langle M \rangle},
+\]
+and the Zariski closure of $P_M$ over $\Qbar$ inside $\Isom(\omega_B(M)\otimes_{\QQ}\Qbar, \omega_{\dR,\Qbar}(M))$ is the entire comparison torsor $\mathcal{T}_{\langle M \rangle}$.
+\item Passing to the filtered colimit $\MTM_{\QQ}(\Qbar) = 2\text{-}\varinjlim_F \MTM_{\QQ}(F)$, the period homomorphism $\per_{\Qbar} : \Qbar[\mathcal{T}_{\Qbar}] \to \CC$ is injective; Grothendieck's period conjecture holds for every rational mixed Tate motive over $\Qbar$.
+\end{enumerate}
+\end{theorem}
+
+Our first structural theorem---proved directly from~\cite{KRS26a,KRS26b}, \cite{CMRR,Gon19b}, \cite{DG05}, \cite{DM82}, and~\cite{Gon19a}, independently of~\cite{OAI-Mon,OAI-OZ}---eliminates tangential basepoints from the smooth-affine cohomological realization and determines the exact minimal uniform path truncation length required to generate finite families of prescribed Tate-index span in $\MTM_{\QQ}(F)$. For a finite subset $S \subset F$ and points $x, y \in X_S(F) := (\AAaff^1_F \setminus S)(F)$, let $P_{y,x}(X_S)$ be the motivic unipotent path torsor from $x$ to $y$ on $X_S = \AAaff^1_F \setminus S$, and let $T_N(X_S; x, y) := W_{2N}\mathcal{O}(P_{y,x}(X_S))$ denote its truncation to functions of length at most $N$ (with Tate constituents in $[-N, 0]$, and analogously for tangential basepoints as in~\cite[\S4.3]{DG05}).
+
+\begin{theorem}[Optimal-Length Ordinary-Path Tannakian Generation]
+\label{thm:optimal-path}
+Let $F$ be a number field and let $M_1, \dots, M_r$ be objects of $\MTM_{\QQ}(F)$ whose Tate constituents $\QQ(j)$ satisfy $a \le j \le b$. Set $d := b - a \ge 0$.
+\begin{enumerate}
+\item \textup{(Uniform generation in length $d$, building on~\textbf{M1}.)} If $d = 0$, then each $M_i$ belongs to $\langle \QQ(1) \rangle^\otimes$. If $d \ge 1$, then there exists a finite subset $S \subset F \setminus \{0, 1\}$ such that each $M_i$ belongs to the full Tannakian subcategory
+\begin{equation}
+\label{eq:single-path-gen}
+  \bigl\langle \QQ(1),\; T_d(X_S;\, 0, 1) \bigr\rangle^\otimes \;\subseteq\; \MTM_{\QQ}(F),
+\end{equation}
+closed under finite direct sums, tensor products, duals, and subquotients.
+\item \textup{(Uniform sharpness, from~\cite{DG05} alone.)} For every number field $F$ and every integer $d \ge 1$, there exists an object $M \in \MTM_{\QQ}(F)$ with Tate constituents in $[0, d]$ that does not belong to the Tannakian subcategory generated by $\QQ(1)$ together with any collection (finite or infinite) of ordinary or tangential path truncations $T_m(X_{S_\alpha}; a_\alpha, b_\alpha)$ of length $m \le d - 1$. Thus $d$ is the least uniform path length in~\eqref{eq:single-path-gen}.
+\end{enumerate}
+\end{theorem}
+
+For arithmetic and geometric applications---including higher Borel regulators, Dirichlet $L$-values, and hyperbolic $3$-manifold volumes---we isolate the following direct consequence of Theorem~\ref{thm:main-gpc} for $2$-step extensions across all positive Tate indices. For each $n \ge 1$, let $e_{\QQ(n),B}$ and $e_{\QQ(n),\dR}$ denote the canonical rational Betti and algebraic de~Rham basis vectors of $\QQ(n) = H_1(\Gm)^{\otimes n}$, normalized so that $P_{\QQ(n)}(e_{\QQ(n),B}) = (2\pi i)^n e_{\QQ(n),\dR}$.
+
+\begin{corollary}[Joint Algebraic Independence of Independent Extension Periods]
+\label{cor:ext-indep}
+Let $F \subset \Qbar \subset \CC$ be a number field, let $1 \le n_1 < n_2 < \dots < n_r$ be positive integers, and for each $1 \le k \le r$, let $x_{k,1}, \dots, x_{k,m_k} \in \Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n_k)) \cong H^1_{\mot}(F, \QQ(n_k))$ be $\QQ$-linearly independent. Represent each $x_{k,\ell}$ by an extension $0 \to \QQ(n_k) \to E_{k,\ell} \to \QQ(0) \to 0$ in $\MTM_{\QQ}(F)$, let $e_{\dR} \in \Fil^0\omega_{\dR}(E_{k,\ell})$ be the unique algebraic de~Rham lift of $1 \in F = \Fil^0\omega_{\dR}(\QQ(0))$, let $e_B \in \omega_B(E_{k,\ell})$ be any rational Betti lift of $1 \in \QQ$, and define $z(x_{k,\ell}) \in \CC$ (well-defined modulo $(2\pi i)^{n_k}\QQ$) by
+\[
+  P_{E_{k,\ell}}(e_B) = e_{\dR} + z(x_{k,\ell})\, e_{\QQ(n_k),\dR},
+  \qquad
+  P_{E_{k,\ell}}(e_{\QQ(n_k),B}) = (2\pi i)^{n_k} e_{\QQ(n_k),\dR}.
+\]
+Then the $\sum_{k=1}^r m_k$ complex numbers $\{z(x_{k,\ell}) : 1 \le k \le r,\ 1 \le \ell \le m_k\}$ are jointly algebraically independent over $\Qbar(\pi)$.
+\end{corollary}
+
+\begin{remark}[Relation to prior $n = 1$ results on logarithms and four exponentials]
+\label{rem:alg-indep-logs}
+Specializing Corollary~\ref{cor:ext-indep} to $r = 1$, $n_1 = 1$ (where $H^1_{\mot}(F, \QQ(1)) \cong F^\times \otimes_{\ZZ} \QQ$ and $z([a]) \equiv \pm\log a \pmod{2\pi i\QQ}$) yields an independent mixed-Tate proof of the full algebraic independence of logarithms of multiplicatively independent algebraic numbers over $\Qbar(\pi)$ and of the four exponentials conjecture---extending Baker's linear-independence theorem~\cite{Bak66} and the $\Gm$ case of W\"ustholz's analytic subgroup theorem~\cite{Wus89}, reflecting Bertolin's equivalence between Grothendieck's period conjecture for Kummer $1$-motives and the logarithmic case of Schanuel's conjecture~\cite[Corollary~1.3 and \S3.5]{Ber02}, and matching the separate $n = 1$ statements deduced in the December~2026 preprint~\cite[Corollary~1.3 and \S3]{OAI-Sch} from its claimed proof of Schanuel's conjecture (which is not used as an input here). The new transcendence content of Corollary~\ref{cor:ext-indep} is the joint all-weight $n \ge 1$ algebraic independence linking logarithms ($n = 1$) with higher extension periods across all even and odd Tate indices $n \ge 2$.
+\end{remark}
+
+
+
+\subsection{Cited recent preprints}
+\label{subsec:provenance}
+
+Theorem~\ref{thm:main-gpc} builds on six recent preprints~\cite{KRS26a,KRS26b,CMRR,Gon19b,OAI-Mon,OAI-OZ}, grouped into three external inputs~\textbf{M1}, \textbf{P1}, and~\textbf{R1} in Table~\ref{tab:provenance} and stated precisely in Sections~\ref{subsec:lie-coalgebra} and~\ref{subsec:upstream-p1-r1} (the preprint~\cite{OAI-Sch} is cited only as prior context in Remark~\ref{rem:alg-indep-logs} and is not used as an input). Section~\ref{sec:optimal-path} (Theorem~\ref{thm:optimal-path}(1)) relies solely on~\textbf{M1} (while Theorem~\ref{thm:optimal-path}(2) uses only~\cite{DG05}), Section~\ref{sec:density} uses only~\textbf{R1}, and Sections~\ref{sec:smooth-affine} and~\ref{sec:proof-gpc} combine~\textbf{M1}, \textbf{P1}, and~\textbf{R1}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+\textbf{Input} & \textbf{Cited preprints} & \textbf{Used in} & \textbf{Role} \\
+\midrule
+\textbf{M1} & Kupers--Rudenko--Sierra~\cite[Thms.~C.a, 7.28, 7.29(1), Prop.~7.5]{KRS26a},~\cite[Thm.~A, Cor.~B, Thm.~7.12]{KRS26b}, Charlton--Matveiakin--Radchenko--Rudenko~\cite[\S\S5.1--5.2, Prop.~50]{CMRR}, and Goncharov~\cite[\S2.4, (59), Thm.~2.10]{Gon19b} & \S\ref{sec:optimal-path} (hence \S\ref{sec:smooth-affine}, \S\ref{sec:proof-gpc}) & Isomorphism between the Goncharov Lie coalgebra and the motivic Lie coalgebra over every number field $F$, plus cyclic correlator description (\S\ref{subsec:lie-coalgebra}, Lem.~\ref{lem:length-n-span}). \\
+\addlinespace[3pt]
+\textbf{P1} & OpenAI, \emph{Monodromy and algebraic relations among periods}~\cite[Thm.~7.3 and \S8.1, pp.~41--43]{OAI-Mon} & \S\ref{sec:smooth-affine} (def.), \S\ref{sec:proof-gpc} & Orbit invariance of polynomial period relations under the $2$-adic Galois closure for compatibly presented systems (\S\ref{subsec:upstream-p1-r1}). \\
+\addlinespace[3pt]
+\textbf{R1} & OpenAI, \emph{Algebraic independence of odd zeta values}~\cite[Lem.~3.1, Prop.~3.2, Lem.~3.3, \S4, and App.~A]{OAI-OZ} & \S\ref{sec:smooth-affine}--\S\ref{sec:proof-gpc} & Exact $p$-adic \'etale realization on finite diagrams, proper cohomological descent, mod-$p^a$ cohomology lifts, face/suspension framework adapted in \S\ref{sec:smooth-affine} and App.~\ref{app:dold-kan} to arbitrary $S \subset F$, and $2$-adic density framework adapted in \S\ref{sec:density} to arbitrary $F$ and all weights (adding saturated-unit Kummer injectivity at $n = 1$). \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+\caption{External recent preprints used as inputs (full bibliographic details and archive identifiers or repository links appear in the References).}
+\label{tab:provenance}
+\end{table}
+
+\subsection{Companion outlook, conventions, and outline}
+\label{subsec:outline}
+
+Planned companion articles apply Theorem~\ref{thm:main-gpc} and Corollary~\ref{cor:ext-indep} to (i)~two-value recognition of arithmetical equivalence via $\zeta_F(2)\zeta_F(3)$ and Dedekind zeta relation ideals; (ii)~transcendence of Catalan's constant, hyperbolic $3$-manifold volumes, and cyclotomic multiple zeta values; and (iii)~linear disjointness of pure abelian and mixed Tate period fields over $\Qbar(2\pi i)$ (combining Theorem~\ref{thm:main-gpc} with abelian Mumford--Tate inputs).
+
+\medskip
+\noindent\textbf{Weight and fiber-functor conventions.}
+Throughout, $\QQ(n) \in \MTM_{\QQ}(F)$ ($n \in \ZZ$) has motivic weight $-2n$, Hodge type $(-n, -n)$, and Tate index $n$. We maintain both fiber functors explicitly: the canonical graded fiber functor $\omega$ has motivic Galois group $G_F^\omega := \Aut^\otimes(\omega) = \Gm \ltimes U_F$, where $t \in \Gm$ acts on $\omega_j(M) := \Hom(\QQ(j), \Gr^W_{-2j} M)$ by $t^j$ and an element of $(\fraku_F)_n$ ($n \ge 1$) raises Tate index by $n$ (lowers motivic weight by $2n$); the rational Betti fiber functor $\omega_B$ at $F \hookrightarrow \CC$ has motivic Galois group $H_F := \Aut^\otimes(\omega_B)$ (and $H_{\mathcal{C}} = \Gm \ltimes U_{\mathcal{C}}$ on finitely generated subcategories containing $\QQ(1)$). In the homology normalization on $\QQ(1) = H_1(\Gm)$, the comparison point sends the positive Betti loop to $2\pi i$ times the dual of $dz/z$, so $P_{\QQ(n)} = (2\pi i)^n$.
+
+\medskip
+\noindent\textbf{Outline.}
+Section~\ref{sec:optimal-path} proves Theorem~\ref{thm:optimal-path} (generation in length $d$ via window-sliding and $(1, n-1)$-shuffles, and sharpness via a free two-generator motivic representation). Section~\ref{sec:smooth-affine} constructs the smooth-affine compatible presentation of $T_d(X_S; 0, 1)$ in dimension $2d + 1$ via Beilinson's cosimplicial model and divisor suspension $u_i v_i = f_i$ (deferring the Dold--Kan contracting homotopy to Appendix~\ref{app:dold-kan}). Section~\ref{sec:density} proves $2$-adic Galois density over $F_0 = F(i)$ in all Tate indices $n \ge 1$, uniting saturated finite-place unit Kummer injectivity at $n = 1$ with Beilinson--Lichtenbaum and Quillen finite-generation injectivity at all even and odd $n \ge 2$. Section~\ref{sec:proof-gpc} combines these results with~\textbf{P1} to prove Theorem~\ref{thm:main-gpc} and Corollary~\ref{cor:ext-indep}. Section~\ref{sec:discussion} discusses scope boundaries and open questions.
+
+\section{Optimal-length ordinary-path Tannakian generation}
+\label{sec:optimal-path}
+
+In this section we prove Theorem~\ref{thm:optimal-path} directly from~\textbf{M1} (\cite{KRS26a,KRS26b,CMRR,Gon19b}) and the published foundations~\cite{DG05,DM82,Gon19a}. Neither~\textbf{P1}, \textbf{R1}, nor Galois density enters this section.
+
+\subsection{The motivic Lie coalgebra and framed correlators}
+\label{subsec:lie-coalgebra}
+
+Let $F$ be a number field. For a finite subset $S \subset F$ and points $x, y \in X_S(F)$ on $X_S = \AAaff^1_F \setminus S$, recall that $P_{y,x}(X_S)$ denotes the motivic unipotent path torsor from $x$ to $y$ (written $\Pi_{X_S}(y, x)$ in~\cite[\S3]{DG05}), and $T_N(X_S; x, y) := W_{2N}\mathcal{O}(P_{y,x}(X_S))$ is the motive of functions of length at most $N$ on $P_{y,x}(X_S)$. On the Betti fiber, $T_N(X_S; x, y)$ is the dual of the rational path module modulo the right action of $I_x^{N+1}$, where $I_x$ is the augmentation ideal of the rational group algebra of the ordinary fundamental group at $x$. Under the cohomological convention on functions, a word of length $j$ has motivic weight $2j$ (Tate index $-j$) on the associated graded.
+
+By~\cite[\S\S1.1, 1.6, 2.1, (2.1.1)--(2.1.2), \S2.5]{DG05}, the graded fiber functor $\omega(M) = \bigoplus_j \omega_j(M)$ has motivic Galois group $G_F^\omega = \Gm \ltimes U_F$ with $U_F$ pro-unipotent, and $\omega_{\dR} \simeq \omega \otimes_{\QQ} F$ canonically as tensor functors~\cite[Proposition~2.10]{DG05}. An infinitesimal element of degree $n > 0$ in $\Lie(U_F)$ raises the Tate index $j$ by $n$; this convention indexes a correlator with $n + 1$ entries by degree $n$.
+
+For any finite direct sum $B$ of objects in $\MTM_{\QQ}(F)$, set $U(B) := \im(U_F \to \GL(\omega B))$ and $\fraku(B) := \Lie U(B)$. Each $U(B)$ is a unipotent algebraic group of finite type over $\QQ$, and enlarging $B$ gives a directed system of quotients. Define
+\begin{equation}
+\label{eq:lie-dual}
+  \fraku_F := \varprojlim_B \fraku(B),
+  \qquad
+  L_F := \varinjlim_B \fraku(B)^\vee.
+\end{equation}
+Here $L_F$ is the continuous dual of $\fraku_F$, graded so that $(L_F)_n$ evaluates on $(\fraku_F)_n$. The transition maps on Lie algebras are surjective by the unipotent exponential~\cite[Appendix~A.4]{DG05}. Because each $\fraku(B)^\vee$ is finite-dimensional, the full algebraic dual of $L_F$ is $\fraku_F$~\cite[A.7--A.8]{DG05}, and every projection $\fraku_F \to \fraku(B)$ is surjective in each degree separately (by extending linear functionals from $\fraku(B)^\vee$ to $L_F$). In particular, $\fraku_F$ is the direct product of its homogeneous components, and every continuous functional uses only finitely many degrees. The degree-$1$ piece $(L_F)_1$ is $F^\times \otimes_{\ZZ} \QQ$ by~\cite[\S\S1.6, 2.5, (A.14.1)]{DG05}. No finite-dimensionality assumption on $(L_F)_n$ is needed.
+
+To connect~\eqref{eq:lie-dual} with framed motives, recall that the indecomposables of the framed Hopf algebra of~\cite[\S\S5.1--5.2]{CMRR} agree canonically with $L_F$. A frame specifies a matrix coefficient $u \mapsto \phi(u v)$ on $U_F$, with $v$ homogeneous and $\phi$ supported in a single degree; a Tate twist normalizes the target degree to $0$. Such coefficients span $\mathcal{O}(U_F)$ because on every algebraic quotient of finite type $U(B)$ the matrix entries generate its coordinate algebra (determinant~$1$), and products correspond to tensor products of frames.
+
+Moreover, the functorial relations on frames encode exact equality of matrix coefficients. Indeed, combine any homogeneous linear combination via a direct sum and a common twist; if the resulting matrix coefficient vanishes on $U_F$, then the subspace spanned by the $U_F$-orbit of $v$ is annihilated by $\phi$ and is $\Gm$-stable since $v$ is homogeneous, hence defines a subobject in $\MTM_{\QQ}(F)$ by~\cite[Theorem~2.11]{DM82}, on which the restricted frame vanishes identically. The coproduct matches matrix multiplication via an intermediate homogeneous basis, and passing to the augmentation ideal modulo its square extracts the cotangent space at the identity on each algebraic quotient of finite type $U(B)$; filtered colimits commute with this quotient. Thus we evaluate the motivic Lie coalgebra of~\cite{KRS26a,KRS26b} directly on $\fraku_F$.
+
+The precise chain supplied by~\textbf{M1} is as follows:
+\begin{enumerate}
+\item By~\cite[Theorem~C.a and Proposition~7.5]{KRS26a}, the Goncharov Lie coalgebra component $\mathcal{G}_n(F)$ is spanned over $\QQ$ by $\Cor^{\mathcal{G}}(x_0, \dots, x_n)$ with $x_0, \dots, x_n \in F$ pairwise distinct, without extending $F$ (in the proof of~\cite[Proposition~7.5]{KRS26a}, the distinct-ratios condition applies to distinct unordered edges with nonzero denominators, avoiding finitely many proper hyperplanes over the infinite field $F$, while~\cite[Theorem~C.a(4)]{KRS26a} discards terms with zero denominator).
+\item By~\cite[Theorems~7.28 and 7.29(1)]{KRS26a} and~\cite[Proposition~50]{CMRR}, these generators map to formal correlators and then to Goncharov's motivic correlators $C(x_0, \dots, x_n) := \Cor^{\MTM}(x_0, \dots, x_n) \in (L_F)_n$ with the same entries.
+\item By~\cite[Theorem~A, Corollary~B, and Theorem~7.12]{KRS26b}, the canonical map $r^{\MTM} : \mathcal{G}(F) \to L_F$ is an isomorphism.
+\end{enumerate}
+Consequently, for every integer $n \ge 1$, every element of $(L_F)_n$ is a finite $\QQ$-linear combination of distinct-entry motivic correlators $C(x_0, \dots, x_n)$ with $x_0, \dots, x_n \in F$ pairwise distinct.
+
+\subsection{Optimal \texorpdfstring{length-$n$}{length-n} spanning by ordinary paths}
+\label{subsec:length-n-span}
+
+\begin{lemma}[Optimal Length-$n$ Spanning by Ordinary Paths]
+\label{lem:length-n-span}
+Let $F$ be a number field. For every integer $n \ge 1$, the degree-$n$ space $(L_F)_n$ is spanned over $\QQ$ by the degree-$n$ indecomposable matrix coefficients of the length-$n$ ordinary path objects
+\begin{equation}
+\label{eq:len-n-path}
+  T_n\bigl(\AAaff^1_F \setminus \{x_1, \dots, x_n\};\; x_0, x_{n+1}\bigr)
+\end{equation}
+with $x_0, x_1, \dots, x_{n+1} \in F$ pairwise distinct \textup{(taking $x_1 = 0$ on $\Gm$ with $x_0 = 1$ and $x_2 = z \in F \setminus \{0, 1\}$ when $n = 1$)}.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Tate index $n = 1$ via Kummer torsors.}
+For $z \in F \setminus \{0, 1\}$, the functions of length at most~$1$ on paths from $1$ to $z$ on $\Gm = \AAaff^1_F \setminus \{0\}$ realize the dual of the Kummer extension $K(z)$, up to path direction~\cite[\S4.8; Proposition~1.7 proof~(b), journal Proposition~1.8 proof~(b)]{DG05}. Indeed, the path torsor is the fiber over $1$ in the extension of $\QQ(0)$ by $\QQ(1)$, and linear forms restrict isomorphically to affine functions on that fiber. The infinitesimal off-diagonal coefficient of $K(z)$ is its class $[z] \in F^\times \otimes_{\ZZ} \QQ = (L_F)_1$ under~\cite[(A.13.1)--(A.14.1)]{DG05}. Since $[1] = 0$ and $F \setminus \{0, 1\}$ spans $F^\times \otimes_{\ZZ} \QQ$, this proves the lemma for $n = 1$.
+
+\medskip
+\emph{Step 2: Correlator differences as ordinary-path matrix coefficients ($n \ge 2$).}
+Let $W_n \subseteq (L_F)_n$ be the $\QQ$-span of the degree-$n$ indecomposable matrix coefficients of the length-$n$ ordinary path objects~\eqref{eq:len-n-path} with $x_0, \dots, x_{n+1} \in F$ pairwise distinct. We show directly that for any pairwise distinct $x_0, x_1, \dots, x_{n+1} \in F$,
+\begin{equation}
+\label{eq:cor-diff}
+  C(x_1, \dots, x_{n+1}) - C(x_0, \dots, x_n) \;\in\; W_n,
+\end{equation}
+matching, prior to period evaluation, the motivic iterated integral identity of~\cite[\S1.2, (5)]{CMRR}:
+\[
+  I^{\mathcal{L}}(x_0; x_1, \dots, x_n; x_{n+1}) = C(x_1, \dots, x_{n+1}) - C(x_0, \dots, x_n).
+\]
+
+Work on the punctured line $X' := \PP^1_F \setminus \{x_0, x_1, \dots, x_{n+1}, \infty\}$ with standard tangential basepoint $v = \partial/\partial(1/t)$ at $\infty$, using right-to-left path composition ($ba$ means $a$ followed by $b$). In the canonical graded fiber $\omega$, let $\gamma_i : v \to v_{x_i}$ ($0 \le i \le n + 1$) be the canonical weight-zero path to a rational tangent at $x_i$ (canonical because projection to degree zero on functions is an algebra homomorphism), let $g_i$ be the logarithm of local inertia around $x_i$ (spanning the Tate line $\QQ(1)$ in $\Lie \pi_1^{\mathrm{un}}(X', v_{x_i})$), and let $e_i := \gamma_i^{-1} g_i \gamma_i$ be its transport to $v$, generating the completed free loop Lie algebra $\frakp_v$ in degree~$1$~\cite[\S\S4.1--4.4]{DG05}.
+
+For any homogeneous $D \in (\fraku_F)_n$ and $h = 1 + \varepsilon D$ ($\varepsilon^2 = 0$), write $h(\gamma_i) = \gamma_i(1 + \varepsilon r_i)$ with $r_i \in \frakp_v$ of bracket length $n$. Because rescaling the rational tangent $v_{x_i}$ by $\lambda \in F^\times$ alters the $U_F$-action on $\gamma_i$ only by a degree-$1$ Kummer factor in $g_i$, it does not affect $r_i$ in degree $n \ge 2$. Since the inertia logarithm $g_i$ is Tate of degree~$1$ and $D$ has degree $n > 0$, we have $h(g_i) = g_i$, whence
+\[
+  h(e_i) = (1 - \varepsilon r_i)\,\gamma_i^{-1} g_i \gamma_i\,(1 + \varepsilon r_i) = e_i + \varepsilon [e_i, r_i],
+  \qquad\text{so}\qquad
+  D(e_i) = [e_i, r_i].
+\]
+Under Goncharov's cyclic description of motivic correlators~\cite[(213), (215), (233), (235)--(236), Definition~10.4 (239)]{Gon19a} and~\cite[\S2.4, (59), Theorem~2.10 (62)--(63)]{Gon19b}, evaluating $C(x_i, x_1, \dots, x_n)$ on $D$ for $i \in \{0, n+1\}$ reads the coefficient of the word $e_1 \cdots e_n$ in $r_i$ with the same normalization: the cyclic derivative cuts the cyclic word immediately after $e_i$ (all letters are distinct, giving a unique cut with no stabilizer factor), the bracket $[e_i, r_i]$ determines $r_i$ uniquely in degree $n \ge 2$ by~\cite[Lemma~4.7]{DG05}, and forgetting the other extra puncture leaves this coefficient unchanged by functoriality. (Reversing the word convention applies the same reversal to both $i = 0$ and $i = n + 1$.)
+
+Now fill in the punctures $x_0$ and $x_{n+1}$ to pass to $X := \AAaff^1_F \setminus \{x_1, \dots, x_n\}$. The composite path $\gamma_{n+1} \gamma_0^{-1} : v_{x_0} \to v_{x_{n+1}}$ maps to the canonical weight-zero ordinary path from $x_0$ to $x_{n+1}$ on $X$, with infinitesimal variation
+\[
+  h(\gamma_{n+1}\gamma_0^{-1}) = \gamma_{n+1}\bigl(1 + \varepsilon(r_{n+1} - r_0)\bigr)\gamma_0^{-1}.
+\]
+Filling $x_0$ and $x_{n+1}$ annihilates $e_0$ and $e_{n+1}$ by functoriality. In the canonical graded de~Rham coordinates on $X$ (where weight-zero paths act as~$1$ and logarithmic words omit $e_0, e_{n+1}$~\cite[\S\S3.11--3.13, (3.13.2)]{DG05}), the coefficient of $e_1 \cdots e_n$ in $r_{n+1} - r_0$ (evaluated at $e_0 = e_{n+1} = 0$) is a matrix coefficient of the infinitesimal action of $D$ on length-$n$ path homology of $(X; x_0, x_{n+1})$. Dualizing preserves the span of matrix coefficients, so cyclic symmetry $C(x_{n+1}, x_1, \dots, x_n) = C(x_1, \dots, x_n, x_{n+1})$ yields~\eqref{eq:cor-diff}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  ptbox/.style={draw, rounded corners=2pt, minimum width=0.90cm, minimum height=0.58cm, inner sep=1.5pt, font=\footnotesize}
+]
+\definecolor{blockA}{HTML}{DCE8F5}
+\definecolor{blockAEdge}{HTML}{2B5B84}
+\definecolor{blockU}{HTML}{D4EDDC}
+\definecolor{blockUEdge}{HTML}{1E6B3C}
+\definecolor{blockB}{HTML}{EADCF2}
+\definecolor{blockBEdge}{HTML}{61367D}
+\definecolor{winColor}{HTML}{B34700}
+
+\node[ptbox, fill=blockA, draw=blockAEdge] (a0) at (0.00, 0) {$a_0$};
+\node[ptbox, fill=blockA, draw=blockAEdge] (a1) at (1.12, 0) {$a_1$};
+\node[font=\footnotesize, text=blockAEdge] (ad) at (2.12, 0) {$\cdots$};
+\node[ptbox, fill=blockA, draw=blockAEdge] (an) at (3.12, 0) {$a_n$};
+
+\node[ptbox, fill=blockU, draw=blockUEdge, line width=0.9pt] (u0) at (4.65, 0) {$u_0$};
+\node[ptbox, fill=blockU, draw=blockUEdge, line width=0.9pt] (u1) at (5.77, 0) {$u_1$};
+\node[font=\footnotesize, text=blockUEdge] (ud) at (6.77, 0) {$\cdots$};
+\node[ptbox, fill=blockU, draw=blockUEdge, line width=0.9pt] (un) at (7.77, 0) {$u_n$};
+
+\node[ptbox, fill=blockB, draw=blockBEdge] (b0) at (9.30, 0) {$b_0$};
+\node[ptbox, fill=blockB, draw=blockBEdge] (b1) at (10.42, 0) {$b_1$};
+\node[font=\footnotesize, text=blockBEdge] (bd) at (11.42, 0) {$\cdots$};
+\node[ptbox, fill=blockB, draw=blockBEdge] (bn) at (12.42, 0) {$b_n$};
+
+\draw[dashed, black!35] (3.88, -0.52) -- (3.88, 0.55);
+\draw[dashed, black!35] (8.53, -0.52) -- (8.53, 0.55);
+
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, blockAEdge, thick]
+  (-0.46, -0.46) -- (3.58, -0.46)
+  node[midway, below=6pt, font=\scriptsize, text=blockAEdge, align=center] {Initial tuple $(a_0,\dots,a_n)$\\(pairwise distinct in $F$)};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, blockUEdge, thick]
+  (4.19, -0.46) -- (8.23, -0.46)
+  node[midway, below=6pt, font=\scriptsize, text=blockUEdge, align=center] {\textbf{Fresh buffer} $(u_0,\dots,u_n)$\\($n{+}1$ points $\notin \{a_i, b_i\}$)};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, blockBEdge, thick]
+  (8.84, -0.46) -- (12.88, -0.46)
+  node[midway, below=6pt, font=\scriptsize, text=blockBEdge, align=center] {Target tuple $(b_0,\dots,b_n)$\\(pairwise distinct in $F$)};
+
+\draw[thick, winColor, rounded corners=2pt]
+  (0.66, 0.42) -- (0.66, 0.90) -- (5.11, 0.90) -- (5.11, 0.42);
+\node[above=1.5pt, font=\scriptsize\bfseries, text=winColor] at (3.42, 0.90) {Window $k$ (size $n{+}1$)};
+
+\draw[thick, densely dashed, blockUEdge, rounded corners=2pt]
+  (1.66, 0.42) -- (1.66, 1.48) -- (6.23, 1.48) -- (6.23, 0.42);
+\node[above=1.5pt, font=\scriptsize\bfseries, text=blockUEdge] at (3.94, 1.48) {Window $k{+}1$ (shifted by $1$)};
+
+\node[draw=black!65, fill=white, rounded corners=2.5pt, inner sep=4.5pt, align=left, font=\scriptsize, anchor=west]
+  (stepbox) at (6.95, 1.32) {%
+    \textbf{One-step shift} (union has $n{+}2$ distinct pts):\\
+    $C(x_1,\dots,x_{n+1}) - C(x_0,\dots,x_n) \;\in\; W_n$\\
+    {\tiny\color{black!70}(fill $x_0, x_{n+1}$ on $\mathbb{P}^1_F \setminus \{x_0,\dots,x_{n+1},\infty\}$)}%
+  };
+\draw[->, thick, black!65] (6.28, 1.32) -- (stepbox.west);
+
+\node[draw=blockUEdge, fill=blockU!45, rounded corners=2.5pt, inner xsep=7pt, inner ysep=4.5pt, align=center, font=\scriptsize, anchor=west]
+  (stage1) at (-0.46, -2.62) {%
+    \textbf{Step 3a (Slide across $u_0,\dots,u_n$):}\\[2pt]
+    $C(a_0,\dots,a_n) \equiv C(u_0,\dots,u_n)$\\
+    $\equiv C(b_0,\dots,b_n) \pmod{W_n}$\\[1pt]
+    $\implies$ one class $c \in (L_F)_n / W_n$%
+  };
+
+\node[draw=blockBEdge, fill=blockB!45, rounded corners=2.5pt, inner xsep=7pt, inner ysep=4.5pt, align=center, font=\scriptsize, anchor=east]
+  (stage2) at (12.88, -2.62) {%
+    \textbf{Step 3b ($(1, n{-}1)$-Shuffle, $n \ge 2$):}\\[2pt]
+    $\binom{n}{1} = n$ shuffles on distinct\\
+    $(y_0,\dots,y_n)$ give $n c = 0$ over $\mathbb{Q}$\\[1pt]
+    $\implies c = 0$, hence $W_n = (L_F)_n$%
+  };
+
+\draw[-{Stealth[length=2.8mm,width=2.1mm]}, line width=1.25pt, black!75] (stage1.east) -- (stage2.west);
+
+\end{tikzpicture}
+\caption{Window-sliding step in Lemma~\ref{lem:length-n-span}. Inserting a fresh block $(u_0, \dots, u_n)$ ensures every consecutive $(n+1)$-window pair has $n+2$ distinct entries, so all distinct-entry correlators share one class $c \in (L_F)_n / W_n$; the $(1, n-1)$-shuffle then gives $nc = 0$, hence $c = 0$.}
+\label{fig:window-sliding}
+\end{figure}
+
+\medskip
+\emph{Step 3: Window-sliding across a fresh buffer and the $(1, n-1)$-shuffle.}
+By~\eqref{eq:cor-diff}, shifting an $(n+1)$-window of pairwise distinct elements of $F$ by one step preserves its correlator modulo $W_n$ whenever the union of the two windows consists of $n + 2$ pairwise distinct elements. Given any two tuples $(a_0, \dots, a_n)$ and $(b_0, \dots, b_n)$ of pairwise distinct elements of $F$, choose $n + 1$ fresh pairwise distinct elements $u_0, \dots, u_n \in F \setminus \{a_0, \dots, a_n, b_0, \dots, b_n\}$ (possible because $F$ is infinite) and slide an $(n+1)$-window one step at a time along the concatenation $(a_0, \dots, a_n, u_0, \dots, u_n, b_0, \dots, b_n)$ (Figure~\ref{fig:window-sliding}). Every consecutive union of length $n + 2$ meets at most one of the two original tuples together with entries from the fresh block, so all $n + 2$ entries are pairwise distinct. Therefore
+\[
+  C(a_0, \dots, a_n) \;\equiv\; C(u_0, \dots, u_n) \;\equiv\; C(b_0, \dots, b_n) \pmod{W_n}.
+\]
+Thus all distinct-entry correlators share a single class $c \in (L_F)_n / W_n$. For $n \ge 2$, the $(1, n-1)$-shuffle relation in~\cite[Theorem~C.a(3)]{KRS26a} fixes $y_0$ and sums over the $\binom{n}{1} = n$ shuffles of $(y_1)$ with $(y_2, \dots, y_n)$ on any pairwise distinct tuple $(y_0, y_1, \dots, y_n)$, yielding $n c = 0$ in $(L_F)_n / W_n$. Since $n \ge 2$ and we work over $\QQ$, it follows that $c = 0$. By~\textbf{M1} (\S\ref{subsec:lie-coalgebra}), distinct-entry correlators span $(L_F)_n$, whence $W_n = (L_F)_n$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:optimal-path}}{Theorem 1.2} and realizations}
+\label{subsec:proof-optimal-path}
+
+We now combine Lemma~\ref{lem:length-n-span} with affine coordinate changes over $F$ to assemble the single generating object $T_d(X_S; 0, 1)$, and construct an explicit representation of the motivic Lie algebra $\fraku(\mathcal{O}_{F,\Sigma_{2,3}})$ (where $\Sigma_{2,3}$ is a finite set of finite places of $F$ containing all places dividing $2$ and $3$) showing that length $d$ cannot be reduced uniformly.
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal-path}]
+\emph{(1) Generation in length $d$.}
+Set $M := \bigoplus_{i=1}^r M_i$. If $d = 0$, then $M$ is pure of weight $-2a$, hence isomorphic to a finite direct sum of copies of $\QQ(a) \in \langle \QQ(1) \rangle^\otimes$. Assume now that $d \ge 1$. The dual $\fraku(M)^\vee$ is finite-dimensional and supported in degrees $1, \dots, d$. Embed $\fraku(M)^\vee \hookrightarrow L_F$ via~\eqref{eq:lie-dual} and fix a finite homogeneous basis. By Lemma~\ref{lem:length-n-span}, each basis functional of degree $n \in \{1, \dots, d\}$ is a finite $\QQ$-linear combination of indecomposable matrix coefficients of length-$n$ ordinary path objects $T_n(X_{S_\alpha}; a_\alpha, b_\alpha)$ with distinct endpoints $a_\alpha, b_\alpha \in F \setminus S_\alpha$.
+
+For each path object on this finite list, apply the unique $F$-linear affine coordinate change sending $(a_\alpha, b_\alpha) \mapsto (0, 1)$, and let $S \subset F \setminus \{0, 1\}$ be the finite union of the transformed puncture sets (in the Kummer case $n = 1$, sending $(1, z) \mapsto (0, 1)$ moves the puncture $0$ to $1/(1 - z) \notin \{0, 1\}$; if the list is empty, take $S = \emptyset$). Set
+\[
+  V := \QQ(1) \oplus T_d(X_S; 0, 1).
+\]
+Every transformed path object $T_n(X_{S'_\alpha}; 0, 1)$ ($n \le d$, $S'_\alpha \subseteq S$) injects into $T_d(X_S; 0, 1)$: filling in the extra punctures $S \setminus S'_\alpha$ induces a surjection of fundamental groups (loops and connecting paths perturb off finitely many points), hence surjectivity on path modules modulo $I_0^{n+1}$ and motivic injectivity on functions~\cite[\S3.12]{DG05}, testable on the Betti fiber.
+
+For any $D \in \ker(\fraku_F \to \fraku(V))$, each homogeneous component lies in the same kernel and therefore annihilates every matrix coefficient of $V$, hence every chosen basis functional of $\fraku(M)^\vee$. Thus
+\begin{equation}
+\label{eq:kernel-incl}
+  \ker\bigl(\fraku_F \to \fraku(V)\bigr) \;\subseteq\; \ker\bigl(\fraku_F \to \fraku(M)\bigr).
+\end{equation}
+Only finite sums of continuous functionals enter, even though $(L_F)_1 = F^\times \otimes_{\ZZ} \QQ$ is infinite-dimensional. By~\eqref{eq:lie-dual} and~\eqref{eq:kernel-incl}, the surjection $U(V \oplus M) \twoheadrightarrow U(V)$ induces an isomorphism on Lie algebras, hence is an isomorphism of unipotent groups~\cite[A.4, (A.4.1)--(A.4.2)]{DG05}. Since $\QQ(1)$ is a summand of $V$, the torus $\Gm$ projects identically as well. Therefore the full motivic Galois image on $V \oplus M$ acts faithfully on $V$, and~\cite[Theorem~2.11, proof of Proposition~2.20(b), and Proposition~2.21]{DM82} yields $M \in \langle V \rangle^\otimes$, proving~\eqref{eq:single-path-gen}.
+
+\medskip
+\emph{(2) Sharpness.}
+Choose a finite set $\Sigma_{2,3}$ of finite places of $F$ containing all places dividing $2$ and $3$. Comparing $2$-adic and $3$-adic valuations shows that $2$ and $3$ are $\QQ$-linearly independent in $\mathcal{O}_{F, \Sigma_{2,3}}^\times \otimes_{\ZZ} \QQ$. Hence the free graded motivic Lie algebra $\fraku(\mathcal{O}_{F, \Sigma_{2,3}})$ of the subcategory $\MT(\mathcal{O}_{F, \Sigma_{2,3}}) \subset \MTM_{\QQ}(F)$ of motives unramified outside $\Sigma_{2,3}$ admits at least two free generators $X, Y$ in degree~$1$~\cite[(2.1.3), Propositions~2.2--2.3, (2.3.1)]{DG05}. On the graded $\QQ$-vector space with basis $v_0, v_1, \dots, v_d$ placed in Tate indices $0, 1, \dots, d$, define a graded representation of $\fraku(\mathcal{O}_{F, \Sigma_{2,3}})$ by
+\[
+  Y v_0 = v_1,
+  \qquad
+  X v_j = v_{j+1} \quad (1 \le j < d),
+\]
+with all other actions of free generators set to zero. By freeness and~\cite[Proposition~2.2(ii)]{DG05}, this defines an object $M \in \MT(\mathcal{O}_{F, \Sigma_{2,3}}) \subset \MTM_{\QQ}(F)$ whose Tate constituents lie in $[0, d]$. Since $X v_0 = 0$, induction on $k$ gives $((\ad X)^k Y)(v_0) = v_{k+1}$ for $0 \le k \le d - 1$; in particular, the degree-$d$ bracket $(\ad X)^{d-1} Y$ sends $v_0$ to $v_d \neq 0$.
+
+Let $D_M$ be the image of $(\ad X)^{d-1} Y$ in $\fraku(M) = \Lie U(M)$. Because $\MT(\mathcal{O}_{F, \Sigma_{2,3}})$ is a full Tannakian subcategory of $\MTM_{\QQ}(F)$ closed under subquotients, the motivic Galois image of finite type $U(M)$ is the same in $\MTM_{\QQ}(F)$. By~\eqref{eq:lie-dual}, lift $D_M$ homogeneously along $(\fraku_F)_d \twoheadrightarrow \fraku(M)_d$ to an element $\widetilde{D} \in (\fraku_F)_d$. Every truncation $T_m(X_{S_\alpha}; a_\alpha, b_\alpha)$ (ordinary or tangential) of length $m \le d - 1$ has Tate constituents supported in $[-m, 0]$---an index span of width $m < d$---so $\widetilde{D}$, which raises Tate index by $d$, acts as zero on every such truncation and on $\QQ(1)$. By the Leibniz rule, a Lie algebra element acting trivially on a collection of generators acts trivially on all finite direct sums, tensor products, duals, and subquotients generated by them. Hence $\widetilde{D}$ annihilates the entire Tannakian subcategory generated by $\QQ(1)$ and all path truncations of length $\le d - 1$, whereas $\widetilde{D}(v_0) = v_d \neq 0$ on $M$. Thus $M$ lies outside that subcategory.
+\end{proof}
+
+\begin{remark}[Realizations and base-change descent]
+\label{rem:realizations-descent}
+Three compatibility facts link Theorem~\ref{thm:optimal-path} directly to Section~\ref{sec:smooth-affine}:
+\begin{enumerate}
+\item By~\cite[\S\S2.13--2.15(ii), (3.3.2), Proposition~3.4, \S\S3.12--3.13, (3.13.2), \S\S4.1--4.2]{DG05}, the ordinary path objects $T_N(X_S; x, y)$ carry compatible Betti mixed Hodge structures, filtered algebraic de~Rham spaces over $F$, and $2$-adic \'etale realizations, with length filtration matching $W_{2N}$ on functions. The auxiliary tangential basepoints in Lemma~\ref{lem:length-n-span} live purely inside $\omega$ via~\cite[\S4.3 and Theorem~4.4]{DG05}; no transcendental path is invoked as a morphism of motives.
+\item Because~\eqref{eq:single-path-gen} is proved as an object-level statement inside $\MTM_{\QQ}(F)$, applying the exact tensor realization functors to the resulting subquotient presentation automatically preserves all three realizations and comparison isomorphisms, including $\operatorname{Gal}(\Qbar/F)$-stability of saturated dyadic lattices (for any rational Betti subspace $W$ of a free $\ZZ$-lattice $L$, the short exact sequence $0 \to L \cap W \to L \to L/(L \cap W) \to 0$ splits over $\ZZ$ and remains exact modulo $2^a$ after $2$-adic completion). Thus a smooth-affine cohomological presentation for the single ordinary pair $T_d(X_S; 0, 1)$ suffices for the entire family $M_1, \dots, M_r$.
+\item For any finite extension $E/F$, base change $\MTM_{\QQ}(F) \to \MTM_{\QQ}(E)$ is fully faithful with essential image closed under subobjects by the norm-transfer argument of~\cite[\S2.16, (2.16.1)]{DG05}, yielding a faithfully flat surjection $G_E^\omega \twoheadrightarrow G_F^\omega$ and $U_E \twoheadrightarrow U_F$~\cite[Proposition~2.21(a)]{DM82} on every algebraic quotient of finite type. Passing to a finite extension such as $F(i)$ therefore does not shrink the motivic Galois image, while in~\eqref{eq:single-path-gen} all punctures $S$ and ordinary endpoints $(0, 1)$ already lie in $F$. Taking the filtered union over all number fields extends ordinary-endpoint bounded-length generation to $\MTM_{\QQ}(\Qbar)$ (whereas~\cite[Remark~4.23]{DG05} recorded Goncharov's conjectural picture of generation by punctured-line motivic fundamental groups, realized via~\textbf{M1} in~\cite{KRS26b}).
+\end{enumerate}
+\end{remark}
+
+\section{Smooth-affine realization of ordinary path torsors}
+\label{sec:smooth-affine}
+
+To apply the period orbit bound of~\cite[Theorem~7.3]{OAI-Mon} to the single ordinary-endpoint generator $\QQ(1) \oplus T_d(X_S; 0, 1)$ furnished by Theorem~\ref{thm:optimal-path}, we first record the exact statements of~\textbf{P1} and~\textbf{R1} used in Sections~\ref{sec:smooth-affine}--\ref{sec:proof-gpc}, and then adapt and extend the Beilinson face-complex and divisor-suspension arguments of~\cite[Proposition~3.2 and Lemma~3.3, pp.~8--10]{OAI-OZ} (carried out there for $\PP^1 \setminus \{0, 1, \infty\}$ / restricted punctures) to construct a smooth-affine compatible presentation of $T_N(X_S; x, y)$ of dimension $2N + 1$ for arbitrary finite $S \subset F$ and distinct ordinary endpoints $x, y \in X_S(F)$. Throughout Sections~\ref{sec:smooth-affine} and~\ref{sec:density}, we work with the $p$-adic \'etale realization compatibility~\textbf{R1}.
+
+\subsection{Statements of \texorpdfstring{\textbf{P1}}{P1} and \texorpdfstring{\textbf{R1}}{R1}}
+\label{subsec:upstream-p1-r1}
+
+\begin{itemize}
+\item \textbf{P1 (Period orbit bound~\cite[Theorem~7.3 and \S8.1, pp.~41--43]{OAI-Mon}).}
+\emph{Let $U$ be a compatibly presented system at a number field point $E \subset \CC$ in the sense of~\cite[\S8.1]{OAI-Mon}---namely, a subquotient of a finite direct sum of tensor products of Tate objects $\QQ(m)$ (with $\QQ(-1) = H^1(\Gm)$ of weight~$2$), cohomology groups of smooth quasi-projective varieties over $E$, and relative cohomology groups of smooth pairs $(Z, D)$ over $E$ with $D$ a smooth divisor (possibly disconnected), whose defining subobjects correspond under comparison as rational sub-mixed Hodge structures, algebraic de~Rham subspaces, and arithmetic $\QQ_2$-Galois subsystems, equipped with integral Betti lattices modulo torsion formed by saturated intersections on subspaces and quotient lattices on quotients (so exact sequences remain exact modulo $2^a$ for every $a \ge 1$). Let $c_U : U_B \otimes_{\QQ} \CC \xrightarrow{\sim} U_{\dR} \otimes_E \CC$ be the Betti-to-de~Rham comparison isomorphism in rational Betti and algebraic de~Rham bases. Then in the Betti marking, the identity component of the Zariski closure of the image of $\operatorname{Gal}(\Qbar/E)$ on $U_B \otimes_{\QQ} \QQ_2$ is defined over $\QQ$; writing $G \subseteq \GL(U_B)$ for this rational algebraic group, every polynomial $\Phi$ over $\Qbar$ in the matrix entries satisfies}
+\[
+  \Phi(c_U^{-1}) = 0 \implies \Phi(g c_U^{-1}) = 0 \qquad \text{for all } g \in G(\CC)
+\]
+\emph{(in particular $\trdeg_{\Qbar} \Qbar(c_U) \ge \dim G$).}
+Theorem~7.3 of~\cite{OAI-Mon} holds for any compatibly presented system at a number field point and bounds the period orbit by the rational descent $G$ of the connected $2$-adic Galois closure before any motivic identification of $G$; in our setting, Proposition~\ref{prop:2adic-density} supplies the identification $G = H_{\mathcal{C}}$.
+
+\item \textbf{R1 ($p$-adic \'etale realization compatibility~\cite[Lemma~3.1, Proposition~3.2, Lemma~3.3, and Appendix~A]{OAI-OZ}).}
+\emph{For any number field $F_0 \subset \Qbar \subset \CC$ and any prime $p$, the $p$-adic \'etale realization on $\MTM_{\QQ}(F_0)$ is an exact tensor functor to continuous $\operatorname{Gal}(\Qbar/F_0)$-representations over $\QQ_p$, naturally tensor-isomorphic as an underlying fiber functor to $\omega_B \otimes_{\QQ} \QQ_p$, agreeing on finite diagrams of smooth separated schemes of finite type over $F_0$ with ordinary \'etale and singular cochains prior to totalization, and natural for all rational motivic morphisms. Moreover, for every $n \ge 1$ and every integral class $c \in H^1_{\mot}(F_0, \ZZ(n))$, the realized extension of $\QQ_p(0)$ by $\QQ_p(n)$ admits a continuous cohomology class in $H^1(F_0, \ZZ_p(n))$ \textup{(represented by a continuous $1$-cocycle)} whose reduction modulo $p^a$ equals the \'etale image of $c \bmod p^a$ in $H^1(F_0, \ZZ/p^a(n))$ for every $a \ge 1$. Under comparison, the standard generator of the integral Betti lattice of $\QQ(n)$ maps to a $\ZZ_p$-basis of $\ZZ_p(n)$.}
+\end{itemize}
+(In~\cite[\S\S A.1--A.4]{OAI-OZ}, \textbf{R1} is established for an arbitrary number field $F_0 \subset \Qbar$ using Suslin--Voevodsky rigidity~\cite[Proposition~3.2.3, Theorem~4.5.2]{CD16}, Hironaka resolution~\cite{Hir64}, Gysin dualizability and the plus-part presentation~\cite[\S11.3.4(2), Theorems~11.1.13, 16.1.4, Corollary~16.2.16]{CD19}, and Artin comparison~\cite[Exp.~XVI, Corollary~1.6, Theorem~4.1(ii)]{SGA4}.)
+
+\subsection{Beilinson cosimplicial model and smooth-affine divisor suspension}
+\label{subsec:beilinson-suspension}
+
+\begin{proposition}[Beilinson Cosimplicial Realization for Arbitrary Finite $S \subset F$]
+\label{prop:beilinson-snc}
+Let $F \subset \CC$ be a number field, let $S \subset F$ be a finite subset, set $X_S := \AAaff^1_F \setminus S$, and let $x, y \in X_S(F)$ be distinct ordinary points. For every integer $N \ge 1$, define regular functions $f_0, \dots, f_N \in \mathcal{O}(X_S^N)$ by
+\[
+  f_0 := t_1 - x,
+  \qquad
+  f_i := t_{i+1} - t_i \quad (1 \le i \le N - 1),
+  \qquad
+  f_N := y - t_N,
+\]
+and set $D_N := \bigcup_{i=0}^N \{f_i = 0\} \subset X_S^N$. Then:
+\begin{enumerate}
+\item $X_S^N$ is smooth affine over $F$, and $D_N$ is a strict normal crossings divisor on $X_S^N$ whose $(N + 1)$-fold intersection $\bigcap_{i=0}^N \{f_i = 0\}$ is empty.
+\item The relative cohomology $H^N(X_S^N, D_N)$ realizes $T_N(X_S; x, y)$ compatibly in Betti mixed Hodge, filtered algebraic de~Rham, and $2$-adic \'etale realizations, with length-graded quotients
+\[
+  \Gr^{\mathrm{length}}_s T_N(X_S; x, y) \;\cong\; \QQ(-s) \otimes_{\QQ} \QQ[S^s] \qquad (0 \le s \le N),
+\]
+so that the length filtration coincides with the motivic weight filtration $W_{2s}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1)} Since $X_S = \Spec F[t, \prod_{a \in S} (t - a)^{-1}]$ is smooth affine over $F$, so is $X_S^N$. The defining functions satisfy $\sum_{i=0}^N f_i = y - x \neq 0$, so their common zero locus is empty. For any proper subset $I \subsetneq \{0, \dots, N\}$, imposing $\{f_i = 0 : i \in I\}$ partitions the chain $(x, t_1, \dots, t_N, y)$ into disjoint equality blocks, each containing at most one of the fixed endpoints $x, y$. Consequently, the differentials $\{df_i : i \in I\}$ are linearly independent at every common zero in $X_S^N$, showing that $D_N$ has strict normal crossings (Figure~\ref{fig:snc-suspension}, left).
+
+\emph{(2)} In Beilinson's cosimplicial path model~\cite[(3.3.2), Propositions~3.4 and 3.10, \S\S3.12--3.13]{DG05} (see also~\cite[Theorem~1.1]{Loo26}), the degree-$s$ space is $X_S^s$ ($0 \le s \le N$, a point at $s = 0$), with cofaces $\delta_0, \dots, \delta_s : X_S^{s-1} \to X_S^s$ ($1 \le s \le N$) inserting $x$, repeating a coordinate, or inserting $y$ in order from $x$ to $y$, and codegeneracies forgetting coordinates. Residues along $S$ identify the reduced motivic cochain complex $\cofib(\QQ(0) \to C^*(X_S))$ with $\QQ(-1)[-1] \otimes_{\QQ} \QQ[S]$ (spanned in de~Rham cohomology by $\{dt/(t - a) : a \in S\}$), so K\"unneth identifies the $s$-th length quotient of the normalized bar complex with $(\QQ(-1)[-1] \otimes \QQ[S])^{\otimes s}[s] \cong \QQ(-s) \otimes \QQ[S^s]$, lying in $\MTM_{\QQ}(F)$ of weight $2s$.
+
+Label the components of $D_N$ by $\{0, \dots, N\}$. Each proper subset $I \subsetneq \{0, \dots, N\}$ of size $N - s$ ($0 \le s \le N$) leaves $J := \{0, \dots, N\} \setminus I$ of cardinality $s + 1$, identifying the face intersection $\bigcap_{i \in I} \{f_i = 0\}$ with $X_S^s$. In the alternating closed-cover complex of $(X_S^N, D_N)$ shifted by $[N]$, scaling the summand indexed by $I$ by the exact sign $(-1)^{\sum_{b \in I} b + \binom{|I|}{2}}$ (extending~\cite[Proposition~3.2, pp.~8--9]{OAI-OZ} to arbitrary finite $S \subset F$ and distinct ordinary $x, y$) produces a chain map to the normalized bar complex through length $N$. In Appendix~\ref{app:dold-kan}, we verify via an explicit Dold--Kan contracting homotopy that this chain map is a quasi-isomorphism. Compactifying each $X_S^s$ inside $(\PP^1)^s$ (whose complement has strict normal crossings along $S \cup \{\infty\}$), all face, degeneracy, and projection maps preserve logarithmic forms, Hodge and weight filtrations (after d\'ecalage), and singular/\'etale comparisons by~\textbf{R1} and proper cohomological descent~\cite[Proposition~3.2]{OAI-OZ}. Taking $H^0$ after the shift $[N]$ yields $H^N(X_S^N, D_N) \simeq T_N(X_S; x, y)$ compatibly in all three realizations.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{simplexFill}{HTML}{D8F0E0}
+\definecolor{divZero}{HTML}{1F5C99}
+\definecolor{divOne}{HTML}{1E7A46}
+\definecolor{divTwo}{HTML}{A63603}
+\definecolor{punctCol}{HTML}{999999}
+\definecolor{hypCol}{HTML}{1F5C99}
+\definecolor{retCol}{HTML}{B82E2E}
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\footnotesize\bfseries] at (2.75, 5.58) {(a) SNC divisor $D_2 \subset X_S^2$ (Prop.\ 3.1)};
+
+  \draw[->, thick] (0.0, 0.0) -- (5.65, 0.0) node[right] {$t_1$};
+  \draw[->, thick] (0.0, 0.0) -- (0.0, 5.30) node[above] {$t_2$};
+
+  \foreach \sp/\slbl in {0.48/s_1, 1.02/s_2, 4.88/s_3} {
+    \draw[dashed, punctCol, line width=0.55pt] (\sp, 0) -- (\sp, 5.05);
+    \draw[dashed, punctCol, line width=0.55pt] (0, \sp) -- (5.40, \sp);
+    \node[below, font=\tiny, text=punctCol!85!black] at (\sp, -0.05) {$\slbl$};
+    \node[left, font=\tiny, text=punctCol!85!black] at (-0.05, \sp) {$\slbl$};
+  }
+  \node[font=\tiny, text=punctCol!85!black, anchor=south]
+    at (4.24, 5.10) {dashed: removed $t_k \in S$};
+
+  \fill[simplexFill] (1.65, 1.65) -- (4.10, 4.10) -- (1.65, 4.10) -- cycle;
+
+  \draw[divZero, line width=1.4pt] (1.65, 0.0) -- (1.65, 5.05);
+  \node[below, font=\scriptsize, text=divZero] at (1.65, -0.05) {$x$};
+  \node[fill=white, fill opacity=1, text opacity=1, font=\scriptsize, text=divZero, anchor=south]
+    at (1.65, 5.08) {$f_0 = t_1{-}x = 0$};
+
+  \draw[divTwo, line width=1.4pt] (0.0, 4.10) -- (5.40, 4.10);
+  \node[left, font=\scriptsize, text=divTwo] at (-0.05, 4.10) {$y$};
+  \node[fill=white, fill opacity=1, text opacity=1, font=\scriptsize, text=divTwo, anchor=south]
+    at (2.92, 4.18) {$f_2 = y{-}t_2 = 0$};
+
+  \draw[divOne, line width=1.4pt] (0.15, 0.15) -- (5.05, 5.05);
+  \node[fill=white, fill opacity=1, text opacity=1, font=\scriptsize, text=divOne, anchor=west]
+    at (3.58, 2.75) {$f_1 = t_2{-}t_1 = 0$};
+
+  \foreach \pt in {(1.65,0.48),(1.65,1.02),(1.65,4.88),(0.48,4.10),(1.02,4.10),(4.88,4.10),(0.48,0.48),(1.02,1.02),(4.88,4.88)} {
+    \filldraw[fill=white, draw=punctCol!85!black, line width=0.6pt] \pt circle (1.7pt);
+  }
+
+  \filldraw[fill=black, draw=white, line width=0.5pt] (1.65, 1.65) circle (2.3pt);
+  \filldraw[fill=black, draw=white, line width=0.5pt] (1.65, 4.10) circle (2.3pt);
+  \filldraw[fill=black, draw=white, line width=0.5pt] (4.10, 4.10) circle (2.3pt);
+
+  \node[align=center, font=\tiny, text=divOne!85!black] at (2.42, 3.62) {\textbf{Beilinson}\\[-1pt]\textbf{simplex}\\[-1pt]$x{\le}t_1{\le}t_2{\le}y$};
+
+  \node[draw=black!65, fill=white, rounded corners=2pt, inner sep=2.6pt, align=center, font=\fontsize{6.2}{7.2}\selectfont]
+    at (3.92, 0.88) {$f_0 + f_1 + f_2 = y - x \neq 0$\\$\implies$ triple locus empty (SNC)};
+\end{scope}
+
+\begin{scope}[xshift=6.75cm]
+  \node[anchor=south, font=\footnotesize\bfseries] at (3.88, 5.58) {(b) Suspension $Z:\; u_i v_i = f_i$ (Lem.\ 3.2)};
+
+  \draw[rounded corners=3pt, draw=hypCol!70, fill=hypCol!5, line width=0.75pt] (0.0, 2.98) rectangle (7.75, 5.40);
+  \node[anchor=north west, font=\fontsize{6.3}{7.3}\selectfont\bfseries, text=hypCol] at (0.18, 5.32) {Open locus $Z^\circ = \{u_0 \cdots u_N \neq 0\}$ ($Z$ has fiber $\mathbb{G}_m^c$ off $D_N$)};
+
+  \begin{scope}[shift={(1.58, 3.84)}]
+    \draw[->, black!65] (-1.05, 0) -- (1.12, 0) node[right, font=\tiny] {$u_i$};
+    \draw[->, black!65] (0, -0.62) -- (0, 0.66) node[above, font=\tiny] {$v_i$};
+    \draw[hypCol, line width=1.35pt, domain=0.25:0.98, samples=40] plot (\x, {0.16/\x});
+    \draw[hypCol, line width=1.35pt, domain=-0.98:-0.25, samples=40] plot (\x, {0.16/\x});
+  \end{scope}
+
+  \node[anchor=west, align=left, font=\scriptsize, text=black!85] at (3.38, 3.86) {%
+    $Z^\circ \cong X_S^N \times \mathbb{G}_m^c$\\[3pt]
+    $1 - \tau_i^*$ kills $H^0(\mathbb{G}_m)$\\
+    and acts as $\mathrm{id}$ on\\
+    $H^1(\mathbb{G}_m) = \mathbb{Z}(-1)$%
+  };
+
+  \draw[rounded corners=3pt, draw=retCol!70, fill=retCol!5, line width=0.75pt] (0.0, 0.14) rectangle (7.75, 2.78);
+  \node[anchor=north west, font=\scriptsize\bfseries, text=retCol] at (0.18, 2.70) {Over face $f_i = 0$ (in $Z_D$): nodal cross $u_i v_i = 0$};
+
+  \begin{scope}[shift={(1.58, 1.24)}]
+    \draw[line width=1.35pt, black!80] (-1.05, 0) -- (1.12, 0) node[right, font=\tiny] {$u_i$};
+    \draw[line width=1.35pt, black!80] (0, -0.62) -- (0, 0.66) node[above, font=\tiny] {$v_i$};
+    \draw[->, retCol, line width=1.05pt] (0.15, 0.50) -- (0.15, 0.11);
+    \draw[->, retCol, line width=1.05pt] (-0.15, -0.50) -- (-0.15, -0.11);
+    \draw[->, retCol, line width=1.05pt] (-0.86, 0.13) -- (-0.15, 0.13);
+    \draw[->, retCol, line width=1.05pt, bend right=26] (0.06, -0.09) to (0.74, -0.09);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (0, 0) circle (2.0pt);
+    \filldraw[fill=retCol, draw=black, line width=0.6pt] (0.80, 0) circle (2.4pt);
+    \node[below=3pt, font=\tiny\bfseries, text=retCol] at (0.82, -0.14) {$(1,0) = \tau_i$};
+  \end{scope}
+
+  \node[anchor=west, align=left, font=\scriptsize, text=black!85] at (3.38, 1.28) {%
+    Linear homotopy:\\
+    $(u_i, v_i) \to (0,0) \to (1,0)$\\[3pt]
+    $\tau_i \simeq \mathrm{id}$ on $\{f_i = 0\}$\\[1.5pt]
+    $\implies \epsilon = \prod_{i=0}^N (1 - \tau_i^*)$\\[3.0pt]
+    kills $E_1$ of $Z_D$%
+  };
+
+  \draw[rounded corners=2pt, draw=divOne, fill=simplexFill!75, line width=0.75pt] (0.0, -0.68) rectangle (7.75, -0.16);
+  \node[font=\fontsize{5.8}{6.8}\selectfont\bfseries, text=divOne!85!black]
+    at (3.875, -0.42) {$H^N(X_S^N, D_N)(-c) \;\xrightarrow{\ \sim\ }\; \epsilon H^{N+c}(Z)$ \;\; ($\dim Z = 2N + 1$, $c = N + 1$)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Geometric mechanism of Proposition~\ref{prop:beilinson-snc} and Lemma~\ref{lem:suspension} for $N = 2$. Left: the strict normal crossings divisor $D_2 = \{t_1 = x\} \cup \{t_1 = t_2\} \cup \{t_2 = y\}$ in $X_S^2$; because $f_0 + f_1 + f_2 = y - x \neq 0$, the three lines bound a non-degenerate simplex with empty triple intersection (illustrated for punctures $S$ lying outside $[x, y]$). Right: the smooth-affine suspension fiber $u_i v_i = f_i$ is a smooth hyperbola $\Gm$ off $D_N$ ($f_i \neq 0$) and degenerates to the contractible nodal cross $u_i v_i = 0$ over the face $\{f_i = 0\} \subset D_N$, allowing the algebraic idempotent $\epsilon = \prod_{i=0}^N (1 - \tau_i^*)$ to isolate $H^N(X_S^N, D_N)(-c)$.}
+\label{fig:snc-suspension}
+\end{figure}
+
+Because the divisor $D_N \subset X_S^N$ in Proposition~\ref{prop:beilinson-snc} has strict normal crossings rather than being smooth, we suspend the pair $(X_S^N, D_N)$ into the cohomology of a single smooth affine variety $Z$ of dimension $2N + 1$ meeting~\textbf{P1}.
+
+\begin{lemma}[Smooth-Affine Suspension of $(X_S^N, D_N)$]
+\label{lem:suspension}
+With $X_S, x, y, N, f_i, D_N$ as in Proposition~\ref{prop:beilinson-snc} and $c := N + 1$, let $Z \subset X_S^N \times \AAaff^{2c}_F$ be the affine variety defined by the $c$ equations
+\[
+  u_i v_i = f_i(t_1, \dots, t_N) \qquad (0 \le i \le N).
+\]
+Then $Z$ is smooth affine over $F$ of dimension $2N + 1$. Writing $\tau_i : Z \to Z$ for the commuting algebraic retractions replacing $(u_i, v_i)$ by $(1, f_i)$ and setting $\epsilon := \prod_{i=0}^N (1 - \tau_i^*)$, there is a canonical isomorphism
+\[
+  H^N(X_S^N, D_N)(-c) \xrightarrow{\ \sim\ } \epsilon H^{N+c}(Z)
+\]
+respecting integral Betti lattices modulo torsion, Betti mixed Hodge structures, filtered algebraic de~Rham cohomology, and $2$-adic \'etale Galois actions.
+\end{lemma}
+
+\begin{proof}
+At any point of $Z$, the indices where $u_i = v_i = 0$ form a proper subset $I \subsetneq \{0, \dots, N\}$ because $\sum_{i=0}^N f_i = y - x \neq 0$. By Proposition~\ref{prop:beilinson-snc}(1), the base differentials $\{df_i : i \in I\}$ are linearly independent, while the remaining Jacobian rows have nonzero partials in $u_i$ or $v_i$. Hence $Z$ is smooth affine over $F$ of dimension $N + c = 2N + 1$.
+
+Let $Z_D \subset Z$ be the preimage of $D_N$, and set $Z^\circ := \{u_0 \cdots u_N \neq 0\} \subset Z$, so $Z^\circ \cong X_S^N \times \Gm^c$. Extending~\cite[Lemma~3.3, pp.~9--10]{OAI-OZ} to arbitrary finite $S \subset F$, we verify that both arrows
+\[
+  \epsilon H^*(Z) \;\xleftarrow{\ \sim\ }\; \epsilon H^*(Z, Z_D) \;\xrightarrow{\ \sim\ }\; \epsilon H^*(Z^\circ, Z^\circ \cap Z_D)
+\]
+are isomorphisms in integral Betti cohomology:
+\begin{itemize}
+\item \emph{First arrow:} Over any face intersection where some $f_i = 0$, the nodal fiber $u_i v_i = 0$ contracts linearly to $(0, 0)$ and then to $(1, 0) = \tau_i(u_i, v_i)$ (Figure~\ref{fig:snc-suspension}, right), so $\tau_i$ is homotopic to $\id$ on that face. Applying $\epsilon$ kills the $E_1$-page of the closed-cover spectral sequence for $Z_D$, proving $\epsilon H^*(Z, Z_D) \xrightarrow{\sim} \epsilon H^*(Z)$.
+\item \emph{Second arrow:} Let $\pi : Z \to X_S^N$ be the projection, with restriction $\pi^\circ := \pi|_{Z^\circ}$, and let $\iota : Z \setminus Z_D \hookrightarrow Z$ and $\iota^\circ : Z^\circ \setminus (Z^\circ \cap Z_D) \hookrightarrow Z^\circ$ be the open immersions. Compare the derived direct images $R\pi_*(\iota_! \underline{\ZZ}_{Z \setminus Z_D})$ and $R\pi^\circ_*(\iota^\circ_! \underline{\ZZ}_{Z^\circ \setminus (Z^\circ \cap Z_D)})$ on $X_S^N(\CC)$; off $D_N$ they coincide identically. On a small polydisk $\Delta \subset X_S^N(\CC)$ centered at a point of $D_N$, complete the vanishing functions $f_i$ to a local coordinate system on $\Delta$; shrinking $\Delta$ if needed, $f_k \neq 0$ for every nonvanishing index $k$ forces $u_k \neq 0$ everywhere on $\pi^{-1}(\Delta) \subset Z$. For $p \in \Delta$ and $a \in [0, 1]$, let $p_a \in \Delta$ denote the deformed base point obtained by scaling the vanishing local coordinates by $a^2$ while fixing the complementary coordinates. We apply two separate contractions as $a$ decreases from $1$ to $0$:
+  \begin{enumerate}
+  \item On $(\pi^{-1}(\Delta), \pi^{-1}(\Delta \cap D_N))$: send $p \mapsto p_a$ on the base, send $(u_i, v_i) \mapsto (a u_i, a v_i)$ simultaneously on all vanishing indices, and hold $u_k$ fixed while setting $v_k := f_k(p_a)/u_k$ on nonvanishing indices (well-defined and smooth since $u_k \neq 0$ everywhere on $\pi^{-1}(\Delta)$).
+  \item On $(\pi^{-1}(\Delta) \cap Z^\circ, \pi^{-1}(\Delta \cap D_N) \cap Z^\circ) \cong (\Delta, \Delta \cap D_N) \times \Gm^c$: apply the same base contraction $p \mapsto p_a$ while keeping all torus coordinates $u_i$ ($0 \le i \le N$) fixed and setting $v_i := f_i(p_a)/u_i$.
+  \end{enumerate}
+Each homotopy preserves its respective pair and terminates inside the boundary over $\Delta \cap D_N$. Thus the relative cohomology over every sufficiently small polydisk $\Delta$ vanishes, so both derived direct images have zero stalk cohomology along $D_N$, yielding $H^*(Z, Z_D) \xrightarrow{\sim} H^*(Z^\circ, Z^\circ \cap Z_D)$. Because each retraction $\tau_i$ sends $u_i \mapsto 1 \neq 0$, it preserves $Z^\circ$, and hence $\epsilon$ commutes with restriction to $(Z^\circ, Z^\circ \cap Z_D)$, giving $\epsilon H^*(Z, Z_D) \xrightarrow{\sim} \epsilon H^*(Z^\circ, Z^\circ \cap Z_D)$.
+\end{itemize}
+On $(Z^\circ, Z^\circ \cap Z_D) \cong (X_S^N, D_N) \times \Gm^c$, each $1 - \tau_i^*$ annihilates $H^0(\Gm)$ and acts as the identity on $H^1(\Gm) = \ZZ(-1)$ in integral cohomology, so K\"unneth gives $\epsilon H^{N+c}(Z^\circ, Z^\circ \cap Z_D) \cong H^N(X_S^N, D_N) \otimes H^1(\Gm)^{\otimes c}$. Because only pullbacks by algebraic morphisms and external products enter, the Betti isomorphism transfers directly to mixed Hodge, filtered de~Rham, and $2$-adic \'etale cohomology.
+\end{proof}
+
+\begin{corollary}[Compatible Presentation of Finitely Generated Subcategories]
+\label{cor:compat-pres}
+For every number field $F \subset \CC$ and every finite family $M_1, \dots, M_r \in \MTM_{\QQ}(F)$ with Tate constituents in $[a, b]$ ($d := b - a \ge 0$), the generating object
+\[
+  V \;:=\;
+  \begin{cases}
+    \QQ(1) & \text{if } d = 0, \\
+    \QQ(1) \oplus T_d(X_S;\, 0, 1) & \text{if } d \ge 1
+  \end{cases}
+\]
+supplied by Theorem~\ref{thm:optimal-path} \textup{(with $S \subset F \setminus \{0, 1\}$ finite)}---and hence every object of $\mathcal{C} := \langle V \rangle^\otimes$---is a compatibly presented system over $F$ meeting all hypotheses of~\cite[\S8.1]{OAI-Mon}.
+\end{corollary}
+
+\begin{proof}
+When $d = 0$, $V = \QQ(1)$ is already an initial Tate system of~\cite[\S8.1]{OAI-Mon}. For $d \ge 1$, Proposition~\ref{prop:beilinson-snc} and Lemma~\ref{lem:suspension} (with $x = 0$, $y = 1$, $N = d$, $c = d + 1$) give $T_d(X_S; 0, 1) \cong \epsilon H^{2d+1}(Z)(d + 1)$, where $Z$ is smooth affine over $F$ of dimension $2d + 1$ and $\epsilon = \prod_{i=0}^d (1 - \tau_i^*)$ is built solely from algebraic morphisms $\tau_i : Z \to Z$ over $F$. Thus $\epsilon H^{2d+1}(Z)(d + 1)$ is a compatible subobject of the tensor product $H^{2d+1}(Z) \otimes \QQ(d + 1)$ of two initial systems in~\cite[\S8.1]{OAI-Mon}.
+
+Because Proposition~\ref{prop:beilinson-snc} uses a finite diagram of smooth separated schemes and Lemma~\ref{lem:suspension} uses algebraic pullbacks and external products on pairs (after resolving closed covers by smooth face intersections and coordinate branches $u_i = 0, v_i = 0$ over each vanishing $f_i$), \textbf{R1} and comparison for algebraic pairs identify the motivic $2$-adic \'etale realization of $T_d(X_S; 0, 1)$ with the geometric \'etale summand $\epsilon H^{2d+1}_{\et}(Z_{\Qbar}, \QQ_2)(d + 1)$. Starting from the standard Tate lattices and $H^{2d+1}(Z, \ZZ)/\tors$, and taking saturated intersections on rational Betti subspaces and quotient lattices on quotients, yields free $\ZZ$-lattices whose exact sequences remain exact modulo $2^a$ for every $a \ge 1$ and whose $2$-adic completions are $\operatorname{Gal}(\Qbar/F)$-stable by~\textbf{R1}. Finally, for any object $U \in \mathcal{C}$ of rank $m$, its dual is trivial when $m = 0$ and otherwise $U^\vee \cong \bigwedge^{m-1} U \otimes (\det U)^\vee$, which is compatibly presented because $\det U$ is a Tate line.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:compat-pres} requires smooth-affine presentations only for distinct ordinary endpoints $(0, 1)$ on $X_S$, avoiding tangential or equal basepoints in the proof of Theorem~\ref{thm:main-gpc}. By Theorem~\ref{thm:optimal-path} itself, any path truncation $T_N(X_{S'}; x, y)$ with arbitrary ordinary or tangential $F$-rational basepoints belongs to $\langle \QQ(1), T_N(X_S; 0, 1) \rangle^\otimes$ for some finite $S$ and therefore inherits a compatible presentation automatically.
+\end{remark}
+
+\section{\texorpdfstring{$2$-adic}{2-adic} Galois density in all Tate indices}
+\label{sec:density}
+
+We now prove that for every number field $F \subset \CC$ and every finitely generated full Tannakian subcategory $\mathcal{C} \subset \MTM_{\QQ}(F)$ containing $\QQ(1)$, the $2$-adic Galois image of $\operatorname{Gal}(\Qbar/F_0)$ over $F_0 := F(i)$ is Zariski dense in $H_{\mathcal{C},\QQ_2}$. The $\ell$-adic realization equivalence for mixed Tate motives over $\mathcal{O}_{F,S}$ was already established by Goncharov~\cite[Theorem~3.12, p.~43]{Gon01} (building on Soul\'e's \'etale Chern character injectivity~\cite{Sou79}, and alongside Hain--Matsumoto's weighted-completion study of Galois actions on motivic fundamental groups~\cite{HM03}); here we adapt and extend the $2$-adic extension-detection and Galois-density architecture of~\cite[\S4, Lemma~4.1, and Proposition~4.2, pp.~10--13]{OAI-OZ} from unramified $\MTM_{\QQ}(\ZZ)$ to arbitrary number fields $F \subset \CC$ and arbitrary finitely generated subcategories $\mathcal{C} \subset \MTM_{\QQ}(F)$ in the exact comparison and integral-lattice conventions of~\textbf{R1} required to interface with~\textbf{P1}. In contrast to $\MTM_{\QQ}(\ZZ)$ in~\cite[\S4]{OAI-OZ}, where simple ($\Ext^1$) extensions occur only in odd Tate indices $n \ge 3$, a general number field $F$ carries infinite-dimensional extensions in Tate index~$1$ ($F^\times \otimes \QQ$)---handled here by a new saturated $\Sigma_0$-unit Kummer injectivity argument (Lemma~\ref{lem:weight1-kummer})---and nontrivial simple extensions in every even Tate index $n \ge 2$ whenever $r_2(F) > 0$ (handled uniformly for all even and odd $n \ge 2$ over $F_0 = F(i)$ in Lemma~\ref{lem:weight-ge2-bl}).
+
+\subsection{Structure of \texorpdfstring{$H_{\mathcal{C}}$}{H\_C} and transfer injectivity}
+\label{subsec:structure-hc}
+
+\begin{lemma}[Structure of $H_{\mathcal{C}}$ and Transfer Injectivity]
+\label{lem:structure-hc}
+Let $F \subset \CC$ be a number field, and let $\mathcal{C} \subset \MTM_{\QQ}(F)$ be a finitely generated full Tannakian subcategory with $\QQ(1) \in \mathcal{C}$.
+\begin{enumerate}
+\item The action of $H_{\mathcal{C}}$ on $\QQ(1)$ defines a surjective homomorphism $\chi : H_{\mathcal{C}} \twoheadrightarrow \Gm$ whose kernel $U_{\mathcal{C}}$ is unipotent and connected. Thus $H_{\mathcal{C}} = \Gm \ltimes U_{\mathcal{C}}$ is connected, and admits a rational Levi section $s : \Gm \to H_{\mathcal{C}}$ in characteristic zero; under any such section, $t \in \Gm$ acts on $\QQ(n)$ by $t^n$ and on $\Lie U_{\mathcal{C}}$ by strictly positive weights $t^n$ ($n \ge 1$).
+\item For every integer $n \ge 1$, there is a canonical isomorphism~\cite[(A.13.1)]{DG05}
+\[
+  \Ext^1_{\mathcal{C}}(\QQ(0), \QQ(n)) \xrightarrow{\ \sim\ } \Hom_{\Gm}\bigl(U_{\mathcal{C}}^{\mathrm{ab}},\, \QQ(n)\bigr),
+\]
+and $\Ext^1_{\mathcal{C}}(\QQ(0), \QQ(n))$ is a finite-dimensional $\QQ$-subspace of
+\[
+  \Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n)) \;\cong\; H^1_{\mot}(F, \QQ(n)).
+\]
+\item For any finite extension $E/F$ \textup{(in particular $E = F_0 := F(i)$)}, the base-change restriction map $\res_{E/F} : H^1_{\mot}(F, \QQ(n)) \to H^1_{\mot}(E, \QQ(n))$ is injective for every $n \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Surjectivity of $\chi$ holds because no positive tensor power $\QQ(m)$ ($m > 0$) is trivial (its motivic weight is $-2m \neq 0$). Every element of $U_{\mathcal{C}} = \ker(\chi)$ acts trivially on each weight graded piece $\Gr^W_{-2m} M$ ($M \in \mathcal{C}$), so $U_{\mathcal{C}}$ is unipotent, hence connected in characteristic zero; thus $H_{\mathcal{C}}$ is connected. Because $\Lie U_{\mathcal{C}}$ strictly lowers motivic weight, its $\Gm$-weights are $t^n$ with $n \ge 1$.
+
+(2) The isomorphism sends an extension $\mathcal{E}$ with Levi-invariant lift $e$ of $1 \in \QQ(0)$ to the $\Gm$-equivariant homomorphism $u \mapsto u(e) - e \in \QQ(n)$~\cite[(A.13.1)]{DG05}. Because $\mathcal{C}$ is generated by a single finite-dimensional object $V$, $H_{\mathcal{C}} \subset \GL(\omega_B(V))$ is a finite-dimensional algebraic group, so $U_{\mathcal{C}}^{\mathrm{ab}}$ and $\Ext^1_{\mathcal{C}}(\QQ(0), \QQ(n))$ are finite-dimensional over $\QQ$ (including at $n = 1$). Fullness of $\mathcal{C} \subset \MTM_{\QQ}(F)$ gives injectivity into $\Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n)) \cong H^1_{\mot}(F, \QQ(n))$~\cite[\S\S1.1, 1.6]{DG05}.
+
+(3) By transfer~\cite[\S2.16, (2.16.1)]{DG05}, $\cor_{E/F} \circ \res_{E/F} = [E : F] \cdot \id$, which is an isomorphism on $\QQ$-vector spaces.
+\end{proof}
+
+\subsection{Kummer and Beilinson--Lichtenbaum injectivity across all Tate indices}
+\label{subsec:injectivity-all-weights}
+
+Throughout this subsection, $H^1(F_0, \QQ_2(n))$ denotes continuous Galois cohomology of $\operatorname{Gal}(\Qbar/F_0)$.
+
+\begin{lemma}[Tate Index $n = 1$: Saturated $\Sigma_0$-Unit Kummer Injectivity]
+\label{lem:weight1-kummer}
+Let $F \subset \CC$ be a number field, set $F_0 := F(i)$, and let $W_1 \subseteq H^1_{\mot}(F_0, \QQ(1)) \cong F_0^\times \otimes_{\ZZ} \QQ$ be any finite-dimensional $\QQ$-subspace. Then the $2$-adic \'etale realization map
+\[
+  W_1 \otimes_{\QQ} \QQ_2 \longrightarrow H^1(F_0, \QQ_2(1))
+\]
+is injective.
+\end{lemma}
+
+\begin{proof}
+Choose a $\QQ$-basis of $W_1$ and clear denominators to obtain elements $c_1, \dots, c_m \in F_0^\times$ that are linearly independent in $F_0^\times \otimes_{\ZZ} \QQ$. Let $\Sigma_0$ be the finite set of finite places of $F_0$ at which at least one $c_i$ has nonzero valuation, and let $U_{\Sigma_0} := \mathcal{O}_{F_0, \Sigma_0}^\times \subset F_0^\times$ be the group of $\Sigma_0$-units of $F_0$.
+
+By Dirichlet's unit theorem for $\Sigma_0$-units, $U_{\Sigma_0}$ is a finitely generated abelian group. Moreover, $U_{\Sigma_0}$ is saturated in $F_0^\times$: if $x \in F_0^\times$ satisfies $x^k \in U_{\Sigma_0}$ for some $k \ge 1$, then $k v_{\frakp}(x) = v_{\frakp}(x^k) = 0$ for every $\frakp \notin \Sigma_0$, forcing $v_{\frakp}(x) = 0$ for all $\frakp \notin \Sigma_0$, i.e., $x \in U_{\Sigma_0}$. Hence $U_{\Sigma_0} \cap (F_0^\times)^{2^a} = U_{\Sigma_0}^{2^a}$ for every $a \ge 1$. Composing with the Kummer isomorphism (Hilbert's Theorem~90) gives an injection
+\[
+  U_{\Sigma_0} / U_{\Sigma_0}^{2^a} \hookrightarrow F_0^\times / (F_0^\times)^{2^a} \xrightarrow{\ \sim\ } H^1(F_0, \mu_{2^a}) = H^1(F_0, \ZZ/2^a(1))
+\]
+for every $a \ge 1$.
+
+By~\textbf{R1} (and~\cite[Proposition~3.2.3]{CD16}), each $c_i \in F_0^\times = H^1_{\mot}(F_0, \ZZ(1))$ admits a continuous $\ZZ_2(1)$-cocycle $z_i$ representing its $2$-adic realization whose reduction modulo $2^a$ equals the Kummer image of $c_i \bmod 2^a$. Suppose $\sum_{i=1}^m b_i z_i$ is a $1$-coboundary $dv$ for some $b_i \in \QQ_2$ and $v \in \QQ_2(1)$. Multiplying by a sufficiently large power of $2$, we may assume $b_i \in \ZZ_2$ and $v \in \ZZ_2(1)$. Reducing modulo $2^a$ and applying the injection above yields $\sum_{i=1}^m (b_i \bmod 2^a) [c_i] = 0$ in $U_{\Sigma_0} / U_{\Sigma_0}^{2^a}$ for every $a \ge 1$. Because $U_{\Sigma_0}$ is finitely generated, $U_{\Sigma_0} \otimes_{\ZZ} \ZZ_2 \xrightarrow{\sim} \varprojlim_a U_{\Sigma_0} / U_{\Sigma_0}^{2^a}$, so $\sum_{i=1}^m b_i (c_i \otimes 1) = 0$ in $U_{\Sigma_0} \otimes_{\ZZ} \ZZ_2$, hence in $U_{\Sigma_0} \otimes_{\ZZ} \QQ_2$. Since $c_1, \dots, c_m$ are $\QQ$-linearly independent in $U_{\Sigma_0} \otimes_{\ZZ} \QQ$ and $\QQ \to \QQ_2$ is flat, they remain $\QQ_2$-linearly independent, forcing $b_1 = \dots = b_m = 0$.
+\end{proof}
+
+\begin{lemma}[Tate Indices $n \ge 2$, Even and Odd: Beilinson--Lichtenbaum / Quillen Injectivity]
+\label{lem:weight-ge2-bl}
+Let $F \subset \CC$ be a number field, set $F_0 := F(i)$, and let $n \ge 2$ be any integer \textup{(even or odd)}. Then the $2$-adic \'etale realization map
+\[
+  H^1_{\mot}(F_0, \QQ(n)) \otimes_{\QQ} \QQ_2 \longrightarrow H^1(F_0, \QQ_2(n))
+\]
+is injective.
+\end{lemma}
+
+\begin{proof}
+Adapting~\cite[Lemma~4.1, pp.~11--12]{OAI-OZ} to an arbitrary totally imaginary number field $F_0 = F(i)$ and arbitrary even or odd $n \ge 2$, set $M_q^s := H^s_{\mot}(F_0, \ZZ(q))$. We verify in four steps that $M_n^1$ is finitely generated for every totally imaginary number field $F_0$ and every $n \ge 2$, using the strongly convergent Bloch--Lichtenbaum / Friedlander--Suslin spectral sequence~\cite[Theorem~13.6, (13.6.1)]{FS02}:
+\[
+  E_2^{a,b} = M_{-b}^{a-b} \Longrightarrow K_{-a-b}(F_0).
+\]
+\begin{enumerate}
+\item \emph{Vanishing for $q < 0$ or $s > q$:} Since $M_q^s = \CH^q(F_0, 2q - s)$ and codimension-$q$ cycles on $\Delta^{2q-s}_{F_0}$ vanish whenever $q < 0$ or $2q - s < q$ (i.e., $s > q$), we have $M_q^s = 0$ for all $q < 0$ and all $s > q$~\cite[Example~11.2.3]{CD19}.
+\item \emph{Rational vanishing for $s \ge 4$ and $s < 0$:} Rationally, $M_q^s \otimes \QQ = K_{2q-s}(F_0)^{(q)}_{\QQ}$ is the Adams weight-$q$ eigenspace. By Borel's calculation~\cite[Proposition~12.2, p.~271]{Bor74}, the Adams grading~\cite[\S\S1.1, 1.6; journal p.~9 immediately before (1.6.11)]{DG05}, Quillen's localization sequence~\cite[\S5, Corollary to Theorem~5]{Qui73a}, and finiteness of positive $K$-groups of finite fields~\cite[Theorem~8]{Qui72},~\cite[Remark~(2), p.~179]{Qui73b}, the only nonzero rational groups $M_q^s \otimes \QQ$ occur at $(q, s) = (0, 0)$ (from $K_0(F_0)$) and $(q, s) = (q, 1)$ for $q \ge 1$ (from $K_{2q-1}(F_0)$). Thus $M_q^s \otimes \QQ = 0$ for all $s \ge 4$ and all $s < 0$.
+\item \emph{Torsion vanishing for $s \ge 4$ and $s < 0$:} Fix any prime $p$ and any $(q, s)$ with $s \ge 4$ or $s < 0$. If $q < 0$ or $s > q$, then $M_q^s = 0$ by Step~(1). Otherwise $q \ge 0$ and $s \le q$, so $s - 1 < q$ (in particular, when $s < 0$ we have $s - 1 < 0 \le q$). From the coefficient sequence, $M_q^s[p]$ is a quotient of $H^{s-1}_{\mot}(F_0, \FF_p(q))$, which by the Beilinson--Lichtenbaum comparison (Rost--Voevodsky norm residue theorem~\cite[Theorem~6.17]{Voe11}, with~\cite[\S7.1.7]{CD16} identifying the \'etale target) is isomorphic to $H^{s-1}(F_0, \FF_p(q))$. Because $F_0 = F(i)$ is totally imaginary, global class field theory gives cohomological dimension $\cd_p(F_0) = 2$ at every prime $p$, including $p = 2$~\cite[II.\S4.4, Proposition~13]{Ser94} (cf.~\cite[Remark~3.13]{Ayo14}). For $s \ge 4$ we have $s - 1 \ge 3 > 2$, and for $s < 0$ we have $s - 1 < 0$; in both cases $H^{s-1}(F_0, \FF_p(q)) = 0$ for every prime $p$. Hence $M_q^s$ is both torsion-free and rationally zero, so $M_q^s = 0$ for all $s \ge 4$ and all $s < 0$ (for every $q \in \ZZ$).
+\item \emph{Edge survival and finite generation:} The group $M_n^1$ sits at $(a, b) = (1 - n, -n)$, abutting to $K_{2n-1}(F_0)$. For every $r \ge 2$, the differential $d_r$ has bidegree $(r, 1 - r)$: its outgoing target lies at twist $q' = n + r - 1$ and motivic degree $s' = 2r \ge 4$ (zero by Step~(3)), while its incoming source lies at twist $q'' = n + 1 - r$ and motivic degree $s'' = 2 - 2r \le -2 < 0$ (zero by Step~(1) if $q'' < 0$ and by Step~(3) if $q'' \ge 0$). Hence $M_n^1$ survives to $E_\infty$ and is a subquotient of $K_{2n-1}(F_0)$. In Quillen's localization sequence~\cite[\S5, Corollary to Theorem~5]{Qui73a},
+\[
+  K_{2n-1}(\mathcal{O}_{F_0}) \longrightarrow K_{2n-1}(F_0) \longrightarrow \bigoplus_{\frakp} K_{2n-2}(\kappa(\frakp)),
+\]
+$K_{2n-1}(\mathcal{O}_{F_0})$ is finitely generated~\cite[Theorem~1, p.~179]{Qui73b}, and $K_{2n-2}(\kappa(\frakp)) = 0$ because $2n - 2 \ge 2$ is positive and even~\cite[Theorem~8]{Qui72},~\cite[Remark~(2), p.~179]{Qui73b}. Thus $K_{2n-1}(F_0)$ and its subquotient $M_n^1$ are finitely generated.
+\end{enumerate}
+
+Now let $c_1, \dots, c_m \in M_n^1$ represent a $\QQ$-basis of $M_n^1 \otimes_{\ZZ} \QQ \cong H^1_{\mot}(F_0, \QQ(n))$~\cite[\S11.2.2]{CD19}. For every $a \ge 1$, the coefficient sequence and the Beilinson--Lichtenbaum comparison with $\ZZ/2^a$-coefficients in cohomological degree $1 \le n$~\cite[Theorems~6.16--6.17]{Voe11},~\cite[\S7.1.7]{CD16} yield an injection
+\[
+  M_n^1 / 2^a M_n^1 \hookrightarrow H^1_{\mot}(F_0, \ZZ/2^a(n)) \xrightarrow{\ \sim\ } H^1(F_0, \ZZ/2^a(n)).
+\]
+Choosing integral cocycles $z_1, \dots, z_m$ representing the $2$-adic realizations of $c_1, \dots, c_m$ via~\textbf{R1}, any $\QQ_2$-relation $\sum_{i=1}^m b_i z_i = dv$ scales by a power of $2$ to $b_i \in \ZZ_2$ and $v \in \ZZ_2(n)$. Reducing modulo $2^a$ gives $\sum_{i=1}^m (b_i \bmod 2^a) c_i = 0$ in $M_n^1 / 2^a M_n^1$ for all $a \ge 1$. Finite generation gives $M_n^1 \otimes_{\ZZ} \ZZ_2 \xrightarrow{\sim} \varprojlim_a M_n^1 / 2^a M_n^1$, so $\sum_{i=1}^m b_i c_i = 0$ in $M_n^1 \otimes_{\ZZ} \QQ_2$, forcing $b_1 = \dots = b_m = 0$.
+\end{proof}
+
+\subsection{Full \texorpdfstring{$2$-adic}{2-adic} Galois density over \texorpdfstring{$F(i)$}{F(i)}}
+\label{subsec:galois-density}
+
+\begin{proposition}[$2$-Adic Galois Density in All Tate Indices]
+\label{prop:2adic-density}
+Let $F \subset \CC$ be a number field, set $F_0 := F(i)$, and let $\mathcal{C} = \langle V \rangle^\otimes \subset \MTM_{\QQ}(F)$ be a finitely generated full Tannakian subcategory containing $\QQ(1)$. Under Betti--\'etale comparison, the image of $\operatorname{Gal}(\Qbar/F_0)$ on $\omega_B(V) \otimes_{\QQ} \QQ_2$ is Zariski dense in $H_{\mathcal{C},\QQ_2}$, and remains Zariski dense after restriction to any finite extension $E / F_0$.
+\end{proposition}
+
+\begin{proof}
+Following the Levi-weight detection argument of~\cite[Proposition~4.2, pp.~12--13]{OAI-OZ} and supplying the new $n = 1$ Kummer input (Lemma~\ref{lem:weight1-kummer}) alongside the all-parity $n \ge 2$ input (Lemma~\ref{lem:weight-ge2-bl}), note first that by~\textbf{R1}, the Galois action respects the tensor structure and all motivic morphisms, so its Zariski closure $\mathcal{Z}$ is a closed subgroup of $H_{\mathcal{C},\QQ_2}$. Because $F_0$ is a number field, it contains only finitely many $2$-power roots of unity, so the $2$-adic cyclotomic character $\chi_{\cyc} : \operatorname{Gal}(\Qbar/F_0) \to \ZZ_2^\times$ has infinite image; hence $\chi(\mathcal{Z}) = \mathbb{G}_{m,\QQ_2}$.
+
+Let $W \subseteq U_{\mathcal{C},\QQ_2}^{\mathrm{ab}}$ be the image of $\mathcal{Z} \cap U_{\mathcal{C},\QQ_2}$ in the vector group $U_{\mathcal{C},\QQ_2}^{\mathrm{ab}}$. Conjugation by $\mathcal{Z}$ stabilizes $W$ and factors through $\chi(\mathcal{Z}) = \mathbb{G}_{m,\QQ_2}$. Suppose for contradiction that $W \subsetneq U_{\mathcal{C},\QQ_2}^{\mathrm{ab}}$. By Lemma~\ref{lem:structure-hc}(1), $\Gm$ acts on $U_{\mathcal{C}}^{\mathrm{ab}}$ diagonalizably with positive weights $t^n$ ($n \ge 1$), so there exist an integer $n \ge 1$ and a nonzero $\Gm$-equivariant linear functional
+\[
+  \lambda : U_{\mathcal{C},\QQ_2}^{\mathrm{ab}} \longrightarrow \QQ_2(n)
+  \qquad\text{with}\qquad
+  \lambda(W) = 0.
+\]
+Since the $\Gm$-weight spaces of $U_{\mathcal{C}}^{\mathrm{ab}}$ are defined over $\QQ$, Lemma~\ref{lem:structure-hc}(2) identifies $\lambda$ with a nonzero class in $\Ext^1_{\mathcal{C}}(\QQ(0), \QQ(n)) \otimes_{\QQ} \QQ_2$, corresponding to a $\QQ_2$-linear Baer combination of motivic extensions realized as an algebraic extension in $\Rep_{\QQ_2}(H_{\mathcal{C},\QQ_2})$. Writing $g \in H_{\mathcal{C},\QQ_2}$ as $g = u_g s(t_g)$ with $u_g \in U_{\mathcal{C},\QQ_2}$ and denoting by $\bar{u}_g$ the image of $u_g$ in $U_{\mathcal{C},\QQ_2}^{\mathrm{ab}}$, the extension cocycle on a Levi-invariant lift $e$ of $1$ is $g \mapsto \lambda(\bar{u}_g)$. On $\mathcal{Z} \cap U_{\mathcal{C},\QQ_2}$ we have $t_g = 1$ and $\bar{u}_g \in W \subseteq \ker\lambda$, so $\mathcal{Z} \cap U_{\mathcal{C},\QQ_2}$ acts trivially on this extension. Thus the restriction of the extension to $\mathcal{Z}$ factors through $\mathcal{Z} / (\mathcal{Z} \cap U_{\mathcal{C},\QQ_2}) \cong \mathbb{G}_{m,\QQ_2}$. Because $\mathbb{G}_{m,\QQ_2}$ is reductive in characteristic zero, every algebraic extension of $\QQ_2(0)$ by $\QQ_2(n)$ splits over $\mathbb{G}_{m,\QQ_2}$; hence the extension splits on $\mathcal{Z}$ and therefore on $\operatorname{Gal}(\Qbar/F_0)$. This contradicts Lemma~\ref{lem:structure-hc}(3) combined with Lemma~\ref{lem:weight1-kummer} (when $n = 1$) or Lemma~\ref{lem:weight-ge2-bl} (when $n \ge 2$).
+
+Consequently $W = U_{\mathcal{C},\QQ_2}^{\mathrm{ab}}$, so $\Lie(\mathcal{Z} \cap U_{\mathcal{C},\QQ_2})$ surjects onto the abelianization of the finite-dimensional nilpotent Lie algebra $\Lie(U_{\mathcal{C},\QQ_2})$. In characteristic zero, lifts of a spanning set of $\fraku / [\fraku, \fraku]$ generate every quotient of the lower central series and hence all of $\fraku$. Therefore $U_{\mathcal{C},\QQ_2} \subseteq \mathcal{Z}$, and surjectivity onto $\mathbb{G}_{m,\QQ_2}$ forces $\mathcal{Z} = H_{\mathcal{C},\QQ_2}$. Finally, restricting to any finite extension $E / F_0$ replaces the Galois image by an open finite-index subgroup, whose Zariski closure remains $H_{\mathcal{C},\QQ_2}$ because $H_{\mathcal{C}}$ is connected (Lemma~\ref{lem:structure-hc}(1)).
+\end{proof}
+
+\section{Proof of Grothendieck's period conjecture and extension independence}
+\label{sec:proof-gpc}
+
+We now combine Theorem~\ref{thm:optimal-path}, Corollary~\ref{cor:compat-pres}, and Proposition~\ref{prop:2adic-density} with~\textbf{P1} to prove Theorem~\ref{thm:main-gpc} and Corollary~\ref{cor:ext-indep}. We first record base-change compatibility of the comparison torsors.
+
+\begin{lemma}[Base-Change Surjectivity of Motivic Galois Groups]
+\label{lem:base-change-surj}
+For any inclusion of number fields $F \subseteq E \subset \Qbar$, the base-change functor $\MTM_{\QQ}(F) \to \MTM_{\QQ}(E)$ is fully faithful with essential image closed under subquotients, induces a faithfully flat surjection $H_E \twoheadrightarrow H_F$ of Betti motivic Galois groups over $\QQ$, and therefore induces an injective homomorphism of $\Qbar$-coordinate rings
+\[
+  \Qbar[\mathcal{T}_F] \hookrightarrow \Qbar[\mathcal{T}_E]
+\]
+commuting with $\per_F$ and $\per_E$.
+\end{lemma}
+
+\begin{proof}
+By~\cite[\S2.16]{DG05} (via transfer $\cor_{E/F} \circ \res_{E/F} = [E : F] \cdot \id$), base change $\MTM_{\QQ}(F) \to \MTM_{\QQ}(E)$ is fully faithful with essential image closed under subobjects, hence subquotients. By~\cite[Proposition~2.21(a)]{DM82}, the induced homomorphism $H_E \to H_F$ is faithfully flat. Extending scalars to $\CC$ and trivializing the torsors via $P_E$ identifies $\mathcal{T}_{E,\CC} \to \mathcal{T}_{F,\CC}$ with the faithfully flat surjection $H_{E,\CC} \twoheadrightarrow H_{F,\CC}$, so $\Qbar[\mathcal{T}_F] \hookrightarrow \Qbar[\mathcal{T}_E]$ is injective and satisfies $\per_E|_{\Qbar[\mathcal{T}_F]} = \per_F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-gpc}]
+\emph{(1)} Let $f \in \Qbar[\mathcal{T}_F]$ satisfy $\per_F(f) = 0$. Since $\Qbar[\mathcal{T}_F] = \varinjlim_{\mathcal{C}} \Qbar[\mathcal{T}_{\mathcal{C}}]$ over finitely generated full Tannakian subcategories $\mathcal{C} \subset \MTM_{\QQ}(F)$ (with injective transition maps $\Qbar[\mathcal{T}_{\mathcal{C}}] \hookrightarrow \Qbar[\mathcal{T}_F]$ by faithful flatness of $H_F \twoheadrightarrow H_{\mathcal{C}}$,~\cite[Proposition~2.21(a)]{DM82}), $f$ is the pullback of a regular function $f_0 \in \Qbar[\mathcal{T}_{\mathcal{C}_0}]$ for some finitely generated $\mathcal{C}_0$.
+
+Choose a finite generating family of $\mathcal{C}_0$ whose Tate constituents lie in $[a, b]$ ($d := b - a \ge 0$). By Theorem~\ref{thm:optimal-path}, either $d = 0$ and $\mathcal{C}_0 \subseteq \mathcal{C} := \langle V \rangle^\otimes$ with $V := \QQ(1)$, or $d \ge 1$ and there exists a finite subset $S \subset F \setminus \{0, 1\}$ such that $\mathcal{C}_0 \subseteq \mathcal{C} := \langle V \rangle^\otimes \subset \MTM_{\QQ}(F)$ with
+\[
+  V := \QQ(1) \oplus T_d(X_S;\, 0, 1).
+\]
+It therefore suffices to prove that $\per_{\mathcal{C}} : \Qbar[\mathcal{T}_{\mathcal{C}}] \to \CC$ is injective.
+
+By Corollary~\ref{cor:compat-pres}, $V$ is a compatibly presented system over $F$---and hence over $F_0 := F(i)$---satisfying all hypotheses of~\cite[\S8.1]{OAI-Mon}. By Proposition~\ref{prop:2adic-density}, the Zariski closure of the image of $\operatorname{Gal}(\Qbar/F_0)$ on $\omega_B(V) \otimes_{\QQ} \QQ_2$ equals the connected group $H_{\mathcal{C},\QQ_2}$. Applying~\textbf{P1} (\cite[Theorem~7.3]{OAI-Mon}) to $V$ over $F_0$, the rational descent $G \subseteq \GL(\omega_B(V))$ of the connected $2$-adic Galois closure satisfies $G_{\QQ_2} = H_{\mathcal{C},\QQ_2}$, whence $G = H_{\mathcal{C}}$ over $\QQ$, and for every polynomial $\Phi$ over $\Qbar$ in the matrix entries,
+\[
+  \Phi(P_{\mathcal{C}}^{-1}) = 0 \implies \Phi(h P_{\mathcal{C}}^{-1}) = 0
+  \qquad\text{for all } h \in H_{\mathcal{C}}(\CC).
+\]
+
+Now let $f_1 \in \Qbar[\mathcal{T}_{\mathcal{C}}]$ satisfy $f_1(P_{\mathcal{C}}) = 0$. Fix rational Betti and algebraic de~Rham bases of $V$, and write $V_B := \omega_B(V)\otimes_{\QQ}\Qbar$ and $V_{\dR} := \omega_{\dR,\Qbar}(V)$. Because $\mathcal{T}_{\mathcal{C}}$ is closed inside the open subscheme $\Isom(V_B, V_{\dR})$ of $\Hom(V_B, V_{\dR})$, in these bases there exist an integer $m \ge 0$ and a polynomial $\Phi$ over $\Qbar$ on $\Hom(V_{\dR}, V_B)$ such that $(\det A)^m f_1(A^{-1}) = \Phi(A)$ on the inverse torsor. Then $\Phi(P_{\mathcal{C}}^{-1}) = (\det P_{\mathcal{C}}^{-1})^m f_1(P_{\mathcal{C}}) = 0$. By the orbit implication above, $\Phi(h P_{\mathcal{C}}^{-1}) = 0$ for every $h \in H_{\mathcal{C}}(\CC)$. Since $\det(h P_{\mathcal{C}}^{-1}) \neq 0$, dividing by $(\det(h P_{\mathcal{C}}^{-1}))^m$ yields
+\[
+  f_1(P_{\mathcal{C}} h^{-1}) = 0 \qquad\text{for all } h \in H_{\mathcal{C}}(\CC).
+\]
+Because $\mathcal{T}_{\mathcal{C}}$ is a right $H_{\mathcal{C},\Qbar}$-torsor, the points $P_{\mathcal{C}} h^{-1}$ exhaust $\mathcal{T}_{\mathcal{C}}(\CC)$. Over $\CC$, $\mathcal{T}_{\mathcal{C},\CC} \cong H_{\mathcal{C},\CC}$ is smooth in characteristic zero, so vanishing on all $\CC$-points forces $f_1 = 0$ in $\CC[\mathcal{T}_{\mathcal{C}}]$ and hence $f_1 = 0$ in $\Qbar[\mathcal{T}_{\mathcal{C}}]$. Thus $f = 0$, proving~(1).
+
+\medskip
+\emph{(2)} For any $M \in \MTM_{\QQ}(F)$, write $\langle M \rangle := \langle M \rangle^\otimes$ as in the statement. By~(1) and the injection $\Qbar[\mathcal{T}_{\langle M \rangle}] \hookrightarrow \Qbar[\mathcal{T}_F]$, evaluation at $P_M$ embeds $\Qbar[\mathcal{T}_{\langle M \rangle}]$ into $\CC$, so the Zariski closure of $P_M$ over $\Qbar$ is all of $\mathcal{T}_{\langle M \rangle}$ (which is irreducible because $H_{\langle M \rangle}$ is connected, being a quotient of the connected group $H_{\langle M \oplus \QQ(1) \rangle}$). Hence $\trdeg_{\Qbar} \Qbar(P_M) = \dim \mathcal{T}_{\langle M \rangle} = \dim H_{\langle M \rangle}$.
+
+\medskip
+\emph{(3)} Every object of $\MTM_{\QQ}(\Qbar)$ descends to some number field $F \subset \Qbar$, so $\Qbar[\mathcal{T}_{\Qbar}] = \varinjlim_{F \subset \Qbar} \Qbar[\mathcal{T}_F]$ with injective transition maps by Lemma~\ref{lem:base-change-surj}. Since $\per_F$ is injective for every $F$ by~(1), $\per_{\Qbar}$ is injective on the filtered union.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ext-indep}]
+Note first that the algebraic de~Rham lift $e_{\dR} \in \Fil^0 \omega_{\dR}(E_{k,\ell})$ of $1 \in F = \Fil^0 \omega_{\dR}(\QQ(0))$ is unique because $\Fil^0 \omega_{\dR}(\QQ(n_k)) = 0$ for $n_k \ge 1$ and the Hodge filtration is strict. Set
+\[
+  \mathcal{C} := \Bigl\langle \QQ(1) \oplus \bigoplus_{k=1}^r \bigoplus_{\ell=1}^{m_k} E_{k,\ell} \Bigr\rangle^\otimes \subset \MTM_{\QQ}(F).
+\]
+In the Betti bases $(e_{\QQ(n_k),B}, e_B)$ of each $E_{k,\ell}$, every element of $H_{\mathcal{C}}$ acts by block upper-triangular matrices $\begin{pmatrix} t^{n_k} & u_{k,\ell} \\ 0 & 1 \end{pmatrix}$, giving a closed embedding
+\[
+  H_{\mathcal{C}} \;\subseteq\; \Gm \ltimes \prod_{k=1}^r \Ga(n_k)^{m_k}.
+\]
+Let $U_{\mathcal{C}} = \ker(H_{\mathcal{C}} \to \Gm) \subseteq \prod_{k=1}^r \Ga(n_k)^{m_k}$; it is a $\Gm$-stable vector subgroup. Suppose $U_{\mathcal{C}}$ were proper. Because the $\Gm$-weights $n_1, \dots, n_r$ are pairwise distinct, there would exist $1 \le k \le r$ and a nonzero rational tuple $(q_1, \dots, q_{m_k}) \in \QQ^{m_k}$ such that $\sum_{\ell=1}^{m_k} q_\ell u_{k,\ell} = 0$ on $U_{\mathcal{C}}$. Then the Baer linear combination $\sum_{\ell=1}^{m_k} q_\ell E_{k,\ell}$ in $\mathcal{C}$ has trivial action of $U_{\mathcal{C}}$, so its representation of $H_{\mathcal{C}}$ factors through the reductive quotient $\Gm$ and therefore splits in $\mathcal{C} \subset \MTM_{\QQ}(F)$, contradicting the $\QQ$-linear independence of $x_{k,1}, \dots, x_{k,m_k}$ in $\Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(n_k))$.
+
+Hence $H_{\mathcal{C}} = \Gm \ltimes \prod_{k=1}^r \Ga(n_k)^{m_k}$, of dimension $1 + \sum_{k=1}^r m_k$. Since the period matrix of $\QQ(1) \oplus \bigoplus_{k,\ell} E_{k,\ell}$ generates $\Qbar(\pi, \{z(x_{k,\ell})\})$ over $\Qbar$, Theorem~\ref{thm:main-gpc}(2) gives
+\[
+  \trdeg_{\Qbar} \Qbar\bigl(\pi, \{z(x_{k,\ell})\}\bigr) = \dim H_{\mathcal{C}} = 1 + \sum_{k=1}^r m_k.
+\]
+Applying Theorem~\ref{thm:main-gpc}(2) to $\QQ(1)$ (or Lindemann's theorem) gives $\trdeg_{\Qbar} \Qbar(\pi) = 1$; subtracting~$1$ yields $\trdeg_{\Qbar(\pi)} \Qbar(\pi)(\{z(x_{k,\ell})\}) = \sum_{k=1}^r m_k$, proving joint algebraic independence over $\Qbar(\pi)$.
+\end{proof}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorem~\ref{thm:main-gpc} extends Grothendieck's period conjecture beyond the unramified $\MTM_{\QQ}(\ZZ)$ case treated in the preprint~\cite{OAI-OZ} to the entire category $\MTM_{\QQ}(F)$ over every number field $F \subset \CC$ and over $\Qbar$, while Theorem~\ref{thm:optimal-path} supplies a uniformly sharp ordinary-endpoint generation principle over $F$ itself that eliminates tangential basepoints from the smooth-affine realization. Together with Corollary~\ref{cor:ext-indep}, these results establish the general mixed Tate period framework underlying the companion applications outlined in Section~\ref{subsec:outline}. At the same time, the proof exposes three clear boundaries where new ideas are required.
+
+First, Theorem~\ref{thm:main-gpc} is strictly qualitative: the orbit bound~\textbf{P1} delivers the Zariski closure of the comparison point $P_M$ inside $\mathcal{T}_{\langle M \rangle}$ without producing effective lower bounds for nonzero polynomials in mixed Tate periods. Any quantitative transcendence measure must also control the chosen Betti and algebraic de~Rham bases rather than the isomorphism class of $M$ alone, since rescaling a de~Rham basis vector of $\QQ(0)$ by a positive integer $N$ scales a period entry by $1/N$. This raises the following effectiveness problem:
+
+\begin{question}[Effective transcendence measures for mixed Tate periods]
+\label{q:effective-measures}
+Given a number field $F \subset \CC$, an object $M \in \MTM_{\QQ}(F)$ equipped with fixed rational Betti and algebraic de~Rham bases, and a polynomial $\Phi$ with integer coefficients of degree $\delta$ and logarithmic height $H$ in the entries of the comparison matrix that does not vanish identically on $\mathcal{T}_{\langle M \rangle}$, can one establish an explicit positive lower bound on $|\Phi(P_M)|$ in terms of $\delta$, $H$, the rank, Tate-index span $d$, ramification set, the discriminant of $F$, and a height controlling $M$ together with the chosen Betti and algebraic de~Rham bases?
+\end{question}
+
+Second, although Theorem~\ref{thm:optimal-path} determines the exact uniform path truncation length $d$, the extraction of the finite puncture set $S \subset F \setminus \{0, 1\}$ from~\textbf{M1} is purely existential and provides no bound on $|S|$ or on the heights of the points in $S$. In the Kummer case $d = 1$, where $T_1(X_S; 0, 1)$ is built from the classes of $\{a / (a - 1) : a \in S\}$ in $F^\times \otimes_{\ZZ} \QQ$, the minimal puncture cardinality is directly $\min |S| = \dim U(M)$. For higher span $d \ge 2$, however, the relation between $\dim U(M)$, ramification, and optimal puncture complexity remains open:
+
+\begin{question}[Minimal puncture counts and heights for $d \ge 2$]
+\label{q:puncture-complexity}
+In Theorem~\ref{thm:optimal-path}(1) for a number field $F$ and an object $M \in \MTM_{\QQ}(F)$ of Tate-index span $d \ge 2$ and motivic Galois dimension $\dim U(M)$, what is the minimal cardinality $|S|$ of a puncture set $S \subset F \setminus \{0, 1\}$ such that $M \in \langle \QQ(1), T_d(X_S; 0, 1) \rangle^\otimes$, and can one bound both $|S|$ and the heights of the points in $S$ effectively in terms of $d$, $\dim U(M)$, and the primes ramified in $M$?
+\end{question}
+
+Third, stepping beyond mixed Tate motives (and mixed Artin--Tate motives, which already split into $\MTM_{\QQ}(K)$ over a finite Galois extension $K \subset \Qbar$ and are therefore covered by Theorem~\ref{thm:main-gpc}(3)) lacks an analogue of the motivic Lie coalgebra universality preprint of Kupers, Rudenko, and Sierra~\cite{KRS26b} that would generate every finite family from a single ordinary-endpoint path object over $F$ itself. For unipotent mixed elliptic or higher-genus motives attached to a smooth curve $C/F$ (such as an elliptic curve $E/F$), the pure motive $H^1(C)$ is already compatibly presented and may be included explicitly alongside truncated path torsors on punctured curves, whereas nontrivial extensions and iterated elliptic or higher-genus periods have no known bounded-length ordinary-endpoint Tannakian generator. Moreover, even with such a generation theorem, reaching Grothendieck's period conjecture for mixed elliptic or higher-genus motives still requires independent control of the $2$-adic Galois image for the full mixed (unipotent-by-reductive) motivic Galois group beyond the pure case. This motivates the following generation question:
+
+\begin{question}[Ordinary-endpoint generation for mixed elliptic and higher-genus motives]
+\label{q:beyond-mtm}
+Does there exist an analogous finite-length, ordinary-endpoint Tannakian generation theorem over a number field $F$ itself for unipotent mixed elliptic or higher-genus motives---where the compatibly presented pure motive $H^1(C)$ may be included explicitly alongside truncated path torsors on punctured curves---furnishing compatible smooth-affine presentations that, when paired with $2$-adic Galois density for the full mixed motivic Galois group, would bring these categories within reach of~\textbf{P1}?
+\end{question}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{Dold--Kan quasi-isomorphism for the relative face complex}
+\label{app:dold-kan}
+
+We provide the self-contained verification of the sign-scaled Dold--Kan quasi-isomorphism invoked in the proof of Proposition~\ref{prop:beilinson-snc}(2) (adapting and extending~\cite[Proposition~3.2, pp.~8--9]{OAI-OZ} to arbitrary finite $S \subset F$ and distinct ordinary endpoints $x, y$).
+
+Keep the notation of Proposition~\ref{prop:beilinson-snc}: $X_S = \AAaff^1_F \setminus S$, distinct endpoints $x, y \in X_S(F)$, $N \ge 1$, and $D_N = \bigcup_{i=0}^N \{f_i = 0\} \subset X_S^N$. Label the $N + 1$ irreducible components of $D_N$ by $\{0, \dots, N\}$. For each proper subset $I \subsetneq \{0, \dots, N\}$ of size $N - s$ ($0 \le s \le N$), the complement $J := \{0, \dots, N\} \setminus I$ has cardinality $s + 1$, and the face intersection $\bigcap_{i \in I} \{f_i = 0\}$ is canonically isomorphic to $X_S^s$ ($I = \emptyset$ gives the ambient space $X_S^N$ in horizontal degree $-N$).
+
+For mixed Hodge, algebraic de~Rham, and $2$-adic \'etale structures, passing from the \v{C}ech nerve of the proper closed cover of $D_N$ by the disjoint union of its components to the weakly increasing simplicial subdiagram and its alternating complex computes the relative cochains of $(X_S^N, D_N)$ by proper cohomological descent~\cite[Proposition~3.2]{OAI-OZ}. In this alternating closed-cover complex shifted by $[N]$, the column in horizontal degree $-s$ ($0 \le s \le N$) holds one copy of the cochain complex $C_s := C^*(X_S^s)$ for every subset $I \subsetneq \{0, \dots, N\}$ of size $N - s$. Scale the summand indexed by $I$ by the sign
+\[
+  \sigma(I) \;:=\; (-1)^{\sum_{b \in I} b \,+\, \binom{|I|}{2}}.
+\]
+Let us check the induced horizontal differential when adding an element $b \in J$ at zero-based position $i$ in $J$ (so precisely $b - i$ elements of $I$ are strictly smaller than $b$). Passing from $I$ to $I \cup \{b\}$ changes the sign exponent by $b + |I|$ (since $\binom{|I|+1}{2} - \binom{|I|}{2} = |I|$), while the shift $[N]$ and the alternating closed-cover differential contribute $N + (b - i)$. The combined sign exponent is therefore
+\[
+  N + (b - i) + (b + |I|) \;\equiv\; (N - |I|) + i \;=\; s + i \pmod{2},
+\]
+matching the normalized bar horizontal differential $\sum_{i=0}^s (-1)^{s+i} \delta_i^*$ (with vertical differential $(-1)^s d_{C_s}$; for instance, at $N = 1$, $I = \{0\}$ carries sign $+1$ and $I = \{1\}$ carries sign $-1$, so the two endpoint restrictions subtract in the bar differential). Summing over all subsets $J \subseteq \{0, \dots, N\}$ of size $s + 1$ and projecting onto normalized cochains $NC_s$ therefore defines a chain map $\Psi$ from the shifted relative closed-cover complex to the normalized bar complex through length $N$.
+
+To prove that $\Psi$ is a quasi-isomorphism, apply the Dold--Kan decomposition of the simplicial cochain complex $C_\bullet = C^*(X_S^\bullet)$, under which each $C_s$ decomposes into copies of normalized cochains $NC_h$ indexed by order-preserving surjections $[s] \twoheadrightarrow [h]$ (where $[m] := \{0, \dots, m\}$). Filter both source and target by normalized degree $\le h$; face deletions either preserve surjectivity (acting as the identity on $NC_h$) or drop to a strictly lower filtration step. On the $h$-th associated graded quotient:
+\begin{itemize}
+\item The target has a single copy of $NC_h$ concentrated in column $-h$.
+\item The source has one copy of $NC_h$ in column $-s$ for every nonempty ordered subset $J \subseteq \{0, \dots, N\}$ of size $s + 1$ equipped with a weakly increasing surjection $\phi : J \twoheadrightarrow [h]$, with face deletions that lose a label acting as zero.
+\end{itemize}
+Let $K_h$ denote the subcomplex of the $h$-th graded source spanned by pairs $(J, \phi)$ in which $N \in J$ is the unique element with $\phi(N) = h$. On the quotient modulo $K_h$, define a map $h_{\mathrm{con}}$ lowering horizontal degree from $-s$ to $-(s + 1)$ by appending $N$ with label $h$ whenever $N \notin J$ and sending pairs with $N \in J$ to $0$. We check that $h_{\mathrm{con}}$ is a contracting homotopy on the quotient modulo $K_h$:
+\begin{itemize}
+\item If $N \notin J$, appending $N$ places it at zero-based position $s + 1$ in $J \cup \{N\}$; deleting $N$ then carries horizontal sign $(-1)^{(s+1)+(s+1)} = +1$, contributing $+\id$, while deleting any earlier element either cancels against $h_{\mathrm{con}} \circ d_{\mathrm{hor}}$ or drops a label (giving $0$) or leaves $N$ as the unique element with label $h$ (landing in $K_h$).
+\item If $N \in J$ and the pair is not in $K_h$, then another element already carries label $h$, so deleting $N$ preserves surjectivity and $h_{\mathrm{con}}$ re-appends $N$ with sign $+1$, again yielding $+\id$, while all other terms cancel or vanish.
+\item Because the vertical differential in column $-s$ on the $h$-th associated graded carries sign $(-1)^s d_{NC_h}$ and $h_{\mathrm{con}}$ shifts column by $1$, the vertical anticommutator $d_{\mathrm{vert}} h_{\mathrm{con}} + h_{\mathrm{con}} d_{\mathrm{vert}}$ vanishes identically.
+\end{itemize}
+Hence the quotient modulo $K_h$ is acyclic. For $h > 0$, removing the unique top-labeled element $N$ identifies $K_h$ (shifted by $1$) with the indexing complex for $(N - 1, h - 1)$ with the fixed coefficient complex $NC_h$; for $h = 0$, only the singleton $J = \{N\}$ survives. Induction on $h$ leaves a single surviving copy of $NC_h$, indexed by $J = \{N - h, \dots, N\}$ in column $-h$, on which $\Psi$ acts as the identity. Therefore $\Psi$ is a quasi-isomorphism on every associated graded piece of the finite filtration, hence a quasi-isomorphism.
+
+\begin{thebibliography}{OAI-Mon}
+
+\bibitem[And04]{And04}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses \textbf{17}, Soci\'et\'e Math\'ematique de France, Paris, 2004.
+
+\bibitem[Ayo14]{Ayo14}
+J.~Ayoub, \emph{La r\'ealisation \'etale et les op\'erations de Grothendieck}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{47} (2014), no.~1, 1--145.
+
+\bibitem[Bak66]{Bak66}
+A.~Baker, \emph{Linear forms in the logarithms of algebraic numbers}, Mathematika \textbf{13} (1966), no.~2, 204--216.
+
+\bibitem[Ber02]{Ber02}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J. Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem[Bor74]{Bor74}
+A.~Borel, \emph{Stable real cohomology of arithmetic groups}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{7} (1974), no.~2, 235--272.
+
+\bibitem[Bro12]{Bro12}
+F.~Brown, \emph{Mixed Tate motives over $\mathbb{Z}$}, Ann. of Math. (2) \textbf{175} (2012), no.~2, 949--976, \texttt{arXiv:1102.1312v1}.
+
+\bibitem[CD16]{CD16}
+D.-C.~Cisinski and F.~D\'eglise, \emph{\'Etale motives}, Compos. Math. \textbf{152} (2016), no.~3, 556--666 (numbering follows \texttt{arXiv:1305.5361v4}).
+
+\bibitem[CD19]{CD19}
+D.-C.~Cisinski and F.~D\'eglise, \emph{Triangulated Categories of Mixed Motives}, Springer Monographs in Mathematics, Springer, Cham, 2019 (numbering follows \texttt{arXiv:0912.2110v4}).
+
+\bibitem[CMRR]{CMRR}
+S.~Charlton, A.~Matveiakin, D.~Radchenko, and D.~Rudenko, \emph{The Hopf algebra of formal multiple polylogarithms}, preprint, \texttt{arXiv:2411.15071v2}, 2025.
+
+\bibitem[DG05]{DG05}
+P.~Deligne and A.~B.~Goncharov, \emph{Groupes fondamentaux motiviques de Tate mixte}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{38} (2005), no.~1, 1--56 (numbering follows \texttt{arXiv:math/0302267v2} unless marked journal).
+
+\bibitem[DM82]{DM82}
+P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math. \textbf{900}, Springer, Berlin, 1982, pp.~101--228.
+
+\bibitem[FS02]{FS02}
+E.~M.~Friedlander and A.~Suslin, \emph{The spectral sequence relating algebraic $K$-theory to motivic cohomology}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{35} (2002), no.~6, 773--875.
+
+\bibitem[Gon01]{Gon01}
+A.~B.~Goncharov, \emph{Multiple polylogarithms and mixed Tate motives}, preprint, \texttt{arXiv:math/0103059v4}, May 2001.
+
+\bibitem[Gon19a]{Gon19a}
+A.~B.~Goncharov, \emph{Hodge correlators}, J. Reine Angew. Math. \textbf{748} (2019), 1--138 (numbering follows \texttt{arXiv:0803.0297v4}).
+
+\bibitem[Gon19b]{Gon19b}
+A.~B.~Goncharov, \emph{Motivic fundamental group of $\mathbb{G}_m - \mu_N$ and modular manifolds}, preprint, \texttt{arXiv:1910.10321v1}, 2019.
+
+\bibitem[Gro66]{Gro66}
+A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{29} (1966), 95--103.
+
+\bibitem[Hir64]{Hir64}
+H.~Hironaka, \emph{Resolution of singularities of an algebraic variety over a field of characteristic zero. I, II}, Ann. of Math. (2) \textbf{79} (1964), no.~1, 109--203; no.~2, 205--326.
+
+\bibitem[HM03]{HM03}
+R.~Hain and M.~Matsumoto, \emph{Weighted completion of Galois groups and Galois actions on the fundamental group of $\mathbb{P}^1 - \{0, 1, \infty\}$}, Compos. Math. \textbf{139} (2003), no.~2, 119--167.
+
+\bibitem[HMS17]{HMS17}
+A.~Huber and S.~M\"uller-Stach, \emph{Periods and Nori Motives}, with contributions by B.~Friedrich and J.~von Wangenheim, Ergeb. Math. Grenzgeb. (3) \textbf{65}, Springer, Cham, 2017.
+
+\bibitem[KRS26a]{KRS26a}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, preprint, \texttt{arXiv:2606.23863v1}, June 2026.
+
+\bibitem[KRS26b]{KRS26b}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{Mixed Tate motives over number fields}, preprint, \texttt{arXiv:2608.26392v1}, August 2026.
+
+\bibitem[Lev93]{Lev93}
+M.~Levine, \emph{Tate motives and the vanishing conjectures for algebraic $K$-theory}, in \emph{Algebraic $K$-Theory and Algebraic Topology} (Lake Louise, AB, 1991), NATO ASI Ser. C \textbf{407}, Kluwer, Dordrecht, 1993, pp.~167--188.
+
+\bibitem[Loo26]{Loo26}
+E.~Looijenga, \emph{On the motivic description of truncated fundamental group rings}, J. Topol. Anal. \textbf{18} (2026), no.~4, 1185--1197 (numbering follows \texttt{arXiv:2403.03748v2}).
+
+\bibitem[OAI-Mon]{OAI-Mon}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}
+
+\bibitem[OAI-OZ]{OAI-OZ}
+OpenAI, \emph{Algebraic independence of odd zeta values}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}
+
+\bibitem[OAI-Sch]{OAI-Sch}
+OpenAI, \emph{Schanuel's conjecture}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}
+
+\bibitem[Qui72]{Qui72}
+D.~Quillen, \emph{On the cohomology and $K$-theory of the general linear groups over a finite field}, Ann. of Math. (2) \textbf{96} (1972), no.~3, 552--586.
+
+\bibitem[Qui73a]{Qui73a}
+D.~Quillen, \emph{Higher algebraic $K$-theory. I}, in \emph{Algebraic $K$-Theory, I: Higher $K$-Theories} (Seattle, WA, 1972), Lecture Notes in Math. \textbf{341}, Springer, Berlin, 1973, pp.~85--147.
+
+\bibitem[Qui73b]{Qui73b}
+D.~Quillen, \emph{Finite generation of the groups $K_i$ of rings of algebraic integers}, in \emph{Algebraic $K$-Theory, I: Higher $K$-Theories} (Seattle, WA, 1972), Lecture Notes in Math. \textbf{341}, Springer, Berlin, 1973, pp.~179--198.
+
+\bibitem[Ser94]{Ser94}
+J.-P.~Serre, \emph{Cohomologie galoisienne}, 5th ed., Lecture Notes in Math. \textbf{5}, Springer, Berlin, 1994.
+
+\bibitem[SGA4]{SGA4}
+M.~Artin, A.~Grothendieck, and J.-L.~Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas (SGA 4)}, Tome~3, Lecture Notes in Math. \textbf{305}, Springer, Berlin, 1973.
+
+\bibitem[Sou79]{Sou79}
+C.~Soul\'e, \emph{$K$-th\'eorie des anneaux d'entiers de corps de nombres et cohomologie \'etale}, Invent. Math. \textbf{55} (1979), 251--295.
+
+\bibitem[Voe11]{Voe11}
+V.~Voevodsky, \emph{On motivic cohomology with $\mathbb{Z}/\ell$-coefficients}, Ann. of Math. (2) \textbf{174} (2011), no.~1, 401--438.
+
+\bibitem[Wus89]{Wus89}
+G.~W\"ustholz, \emph{Algebraische Punkte auf analytischen Untergruppen algebraischer Gruppen}, Ann. of Math. (2) \textbf{129} (1989), no.~3, 501--517.
+
+\end{thebibliography}
+
+\end{document}
